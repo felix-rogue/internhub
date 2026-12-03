@@ -67,10 +67,16 @@ WDA SEMESTER (1)/
 
 Built collaboratively by our B.Tech 1st Year WDA Group:
 
-- **Srinjeet Mallick** — *(Add role, e.g., Frontend / JavaScript / Repo Maintainer)*
-- **Team Member 2** — *(Add name & role)*
-- **Team Member 3** — *(Add name & role)*
-- **Team Member 4** — *(Add name & role)*
+- **Adrito Saha (Team Representative)** — HTML
+- **Pratyush Mondal** — CSS
+- **Srinjeet Mallick** — CSS
+- **Harshita Singh** — JavaScript
+- **Trisha Chaudhary** — HTML
+- **Apurva Ojha** — HTML
+- **Shourya Goswami** — JavaScript
+- **Aryant Kumar** — CSS
+- **Shashank Kumar** — JavaScript
+- **Anantika Rathore** — HTML
 
 ---
 
