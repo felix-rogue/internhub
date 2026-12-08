@@ -89,10 +89,12 @@ textarea {
 }
 
 .logo {
-    width: 85px;
-    height: 85px;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
     object-fit: contain;
-    margin-bottom: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
 }
 
 .auth-box h1 {
@@ -225,9 +227,11 @@ header {
 }
 
 .brand img {
-    width: 42px;
-    height: 42px;
+    height: 44px;
+    width: auto;
+    max-width: 150px;
     object-fit: contain;
+    border-radius: 6px;
 }
 
 nav {
