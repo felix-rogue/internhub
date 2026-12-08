@@ -605,6 +605,24 @@ function earnXP(amount) {
     localStorage.setItem("xp", xp);
 
     updateDashboard();
+
+    ["xp", "level"].forEach(function(id) {
+        let el = document.getElementById(id);
+        if (el) {
+            el.classList.remove("xp-pop");
+            void el.offsetWidth;
+            el.classList.add("xp-pop");
+        }
+    });
+
+    let toast = document.createElement("div");
+    toast.className = "xp-toast";
+    toast.textContent = "+" + amount + " XP!";
+    document.body.appendChild(toast);
+
+    setTimeout(function() {
+        toast.remove();
+    }, 2000);
 }
 
 

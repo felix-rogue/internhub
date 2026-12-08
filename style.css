@@ -605,6 +605,103 @@ button:active {
     transform: scale(0.97);
 }
 
+@keyframes floatLogo {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.auth-box .logo {
+    animation: floatLogo 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hero {
+    background: linear-gradient(120deg, #5b55e7, #837dff, #5b55e7);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+.cards .card {
+    animation: fadeInUp 0.4s ease both;
+}
+
+.cards .card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.cards .card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+#progressBar,
+#readinessBar {
+    background: linear-gradient(90deg, #5b55e7, #8b85ff, #5b55e7);
+    background-size: 200% 100%;
+    animation: gradientShift 3s linear infinite;
+}
+
+@keyframes xpPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.xp-pop {
+    animation: xpPop 0.45s ease;
+}
+
+@keyframes toastInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.9);
+    }
+    15%, 80% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.95);
+    }
+}
+
+.xp-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #5b55e7;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 8px 20px rgba(91, 85, 231, 0.35);
+    z-index: 100;
+    pointer-events: none;
+    animation: toastInOut 2s ease forwards;
+}
+
 /* DARK MODE */
 
 body {
