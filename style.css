@@ -989,3 +989,21 @@ body.dark .skill-chip {
     background: #2b2e4a;
     color: #a7a3ff;
 }
+
+/* TRACKER NOTES & DATE */
+
+.tracker-meta {
+    font-size: 13px;
+    color: #777;
+    margin: 4px 0 12px;
+}
+
+body.dark .tracker-meta {
+    color: #a5a8c0;
+}
+
+.tracker-notes {
+    min-height: 64px;
+    margin: 10px 0 6px;
+    font-family: inherit;
+}

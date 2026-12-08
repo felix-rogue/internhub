@@ -449,18 +449,22 @@ function internshipCard(item) {
 }
 
 
+function parseNumeric(text) {
+    return Number(String(text || "").replace(/[^0-9]/g, "")) || 0;
+}
+
 function renderInternships() {
 
     let search = document.getElementById("searchInput")?.value.toLowerCase() || "";
     let cat = document.getElementById("category")?.value || "All";
     let workMode = document.getElementById("workMode")?.value || "All";
+    let sortBy = document.getElementById("sortBy")?.value || "default";
 
     let box = document.getElementById("internshipCards");
 
     box.innerHTML = "";
 
-    internships.forEach(function(item) {
-
+    let filtered = internships.filter(function(item) {
         let matchSearch =
             item.title.toLowerCase().includes(search) ||
             item.company.toLowerCase().includes(search) ||
@@ -469,10 +473,25 @@ function renderInternships() {
         let matchCat = cat === "All" || item.category === cat;
         let matchMode = workMode === "All" || item.location === workMode;
 
-        if (matchSearch && matchCat && matchMode) {
-            box.innerHTML += internshipCard(item);
-        }
+        return matchSearch && matchCat && matchMode;
+    });
 
+    if (sortBy === "stipend-desc") {
+        filtered.sort(function(a, b) {
+            return parseNumeric(b.stipend) - parseNumeric(a.stipend);
+        });
+    } else if (sortBy === "stipend-asc") {
+        filtered.sort(function(a, b) {
+            return parseNumeric(a.stipend) - parseNumeric(b.stipend);
+        });
+    } else if (sortBy === "duration-asc") {
+        filtered.sort(function(a, b) {
+            return parseNumeric(a.duration) - parseNumeric(b.duration);
+        });
+    }
+
+    filtered.forEach(function(item) {
+        box.innerHTML += internshipCard(item);
     });
 
     if (!box.innerHTML) {
@@ -618,7 +637,9 @@ function applyInternship(id) {
         id: item.id,
         title: item.title,
         company: item.company,
-        status: "Applied"
+        status: "Applied",
+        appliedDate: new Date().toLocaleDateString(),
+        notes: ""
     });
 
     localStorage.setItem("applications", JSON.stringify(applications));
@@ -654,9 +675,10 @@ function renderTracker() {
         box.innerHTML += `
             <div class="tracker-card">
 
-                <h3>${app.title}</h3>
+                <h3>${escapeHtml(app.title)}</h3>
 
-                <p>${app.company}</p>
+                <p>${escapeHtml(app.company)}</p>
+                <p class="tracker-meta">Applied on: ${escapeHtml(app.appliedDate || "Recently")}</p>
 
                 <label>Application Status:</label>
 
@@ -684,6 +706,8 @@ function renderTracker() {
 
                 </select>
 
+                <textarea class="tracker-notes" placeholder="Add notes (e.g. HR round on Monday)..." onchange="saveNote(${index}, this.value)">${escapeHtml(app.notes || "")}</textarea>
+
                 <button onclick="removeApplication(${index})">
                     Remove
                 </button>
@@ -701,6 +725,14 @@ function changeStatus(index, value) {
     localStorage.setItem("applications", JSON.stringify(applications));
 
     renderTracker();
+}
+
+
+function saveNote(index, value) {
+
+    applications[index].notes = value;
+
+    localStorage.setItem("applications", JSON.stringify(applications));
 }
 
 
