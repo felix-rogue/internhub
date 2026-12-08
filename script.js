@@ -76,6 +76,15 @@ let saved = JSON.parse(localStorage.getItem("saved")) || [];
 let applications = JSON.parse(localStorage.getItem("applications")) || [];
 let xp = Number(localStorage.getItem("xp")) || 0;
 
+function escapeHtml(text) {
+    return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 
 /* ==============================
    AUTHENTICATION
@@ -121,7 +130,16 @@ function signup() {
         onboarded: false
     };
 
+    completed = [];
+    saved = [];
+    applications = [];
+    xp = 0;
+
     localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem("completed", JSON.stringify(completed));
+    localStorage.setItem("saved", JSON.stringify(saved));
+    localStorage.setItem("applications", JSON.stringify(applications));
+    localStorage.setItem("xp", xp);
 
     document.getElementById("auth").classList.add("hidden");
     document.getElementById("onboarding").classList.remove("hidden");
@@ -187,10 +205,8 @@ function chooseStatus(value) {
     let buttons = document.querySelectorAll(".choice-grid button");
 
     buttons.forEach(function(button) {
-        button.classList.remove("selected");
+        button.classList.toggle("selected", button.textContent.includes(value));
     });
-
-    event.target.classList.add("selected");
 }
 
 
@@ -285,6 +301,13 @@ function page(name) {
 
     document.getElementById(name).classList.remove("hidden");
 
+    let navButtons = document.querySelectorAll("#nav button");
+
+    navButtons.forEach(function(btn) {
+        let onclickAttr = btn.getAttribute("onclick") || "";
+        btn.classList.toggle("active", onclickAttr === "page('" + name + "')");
+    });
+
     document.getElementById("nav").classList.remove("show");
 }
 
@@ -314,7 +337,24 @@ function updateDashboard() {
 
     box.innerHTML = "";
 
-    internships.slice(0, 3).forEach(function(item) {
+    let p = user.profile || {};
+    let queryText = [p.interests, p.skills, p.roles, p.work]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+    let recommended = internships.slice().sort(function(a, b) {
+        function score(item) {
+            if (!queryText) return 0;
+            let text = (item.title + " " + item.category + " " + item.location).toLowerCase();
+            return queryText.split(/[\s,]+/).reduce(function(acc, word) {
+                return word.length > 1 && text.includes(word) ? acc + 1 : acc;
+            }, 0);
+        }
+        return score(b) - score(a);
+    });
+
+    recommended.slice(0, 3).forEach(function(item) {
         box.innerHTML += internshipCard(item);
     });
 }
@@ -327,6 +367,9 @@ function updateDashboard() {
 function internshipCard(item) {
 
     let isSaved = saved.includes(item.id);
+    let isApplied = applications.some(function(x) {
+        return x.id === item.id;
+    });
 
     return `
         <div class="card">
@@ -346,8 +389,8 @@ function internshipCard(item) {
                     ${isSaved ? "Saved ✓" : "Save"}
                 </button>
 
-                <button class="apply" onclick="applyInternship(${item.id})">
-                    Apply
+                <button class="apply ${isApplied ? "applied" : ""}" onclick="applyInternship(${item.id})">
+                    ${isApplied ? "Applied ✓" : "Apply"}
                 </button>
 
             </div>
@@ -460,6 +503,8 @@ function applyInternship(id) {
     earnXP(20);
 
     renderTracker();
+    renderInternships();
+    renderSaved();
     updateDashboard();
 
     alert("Application added to your tracker!");
@@ -543,6 +588,8 @@ function removeApplication(index) {
     localStorage.setItem("applications", JSON.stringify(applications));
 
     renderTracker();
+    renderInternships();
+    renderSaved();
     updateDashboard();
 }
 
@@ -646,12 +693,12 @@ function renderProfile() {
 
             <h3>Basic Information</h3>
 
-            <p><b>Name:</b> ${user.name}</p>
-            <p><b>Email:</b> ${user.email}</p>
-            <p><b>Status:</b> ${p.status || "Not provided"}</p>
-            <p><b>Age:</b> ${p.age || "Not provided"}</p>
-            <p><b>Location:</b> ${p.location || "Not provided"}</p>
-            <p><b>About:</b> ${p.bio || "Not provided"}</p>
+            <p><b>Name:</b> ${escapeHtml(user.name)}</p>
+            <p><b>Email:</b> ${escapeHtml(user.email)}</p>
+            <p><b>Status:</b> ${escapeHtml(p.status) || "Not provided"}</p>
+            <p><b>Age:</b> ${escapeHtml(p.age) || "Not provided"}</p>
+            <p><b>Location:</b> ${escapeHtml(p.location) || "Not provided"}</p>
+            <p><b>About:</b> ${escapeHtml(p.bio) || "Not provided"}</p>
 
         </div>
 
@@ -659,14 +706,14 @@ function renderProfile() {
 
             <h3>Education</h3>
 
-            <p><b>School:</b> ${p.school || "Not provided"}</p>
-            <p><b>Class 10:</b> ${p.class10 || "Not provided"}</p>
-            <p><b>Class 12:</b> ${p.class12 || "Not provided"}</p>
-            <p><b>College:</b> ${p.college || "Not provided"}</p>
-            <p><b>Degree:</b> ${p.degree || "Not provided"}</p>
-            <p><b>Branch:</b> ${p.branch || "Not provided"}</p>
-            <p><b>Year:</b> ${p.year || "Not provided"}</p>
-            <p><b>Graduation:</b> ${p.graduation || "Not provided"}</p>
+            <p><b>School:</b> ${escapeHtml(p.school) || "Not provided"}</p>
+            <p><b>Class 10:</b> ${escapeHtml(p.class10) || "Not provided"}</p>
+            <p><b>Class 12:</b> ${escapeHtml(p.class12) || "Not provided"}</p>
+            <p><b>College:</b> ${escapeHtml(p.college) || "Not provided"}</p>
+            <p><b>Degree:</b> ${escapeHtml(p.degree) || "Not provided"}</p>
+            <p><b>Branch:</b> ${escapeHtml(p.branch) || "Not provided"}</p>
+            <p><b>Year:</b> ${escapeHtml(p.year) || "Not provided"}</p>
+            <p><b>Graduation:</b> ${escapeHtml(p.graduation) || "Not provided"}</p>
 
         </div>
 
@@ -674,11 +721,11 @@ function renderProfile() {
 
             <h3>Career Information</h3>
 
-            <p><b>Skills:</b> ${p.skills || "Not provided"}</p>
-            <p><b>Interests:</b> ${p.interests || "Not provided"}</p>
-            <p><b>Preferred roles:</b> ${p.roles || "Not provided"}</p>
-            <p><b>Career goal:</b> ${p.goals || "Not provided"}</p>
-            <p><b>Work preference:</b> ${p.work || "Not provided"}</p>
+            <p><b>Skills:</b> ${escapeHtml(p.skills) || "Not provided"}</p>
+            <p><b>Interests:</b> ${escapeHtml(p.interests) || "Not provided"}</p>
+            <p><b>Preferred roles:</b> ${escapeHtml(p.roles) || "Not provided"}</p>
+            <p><b>Career goal:</b> ${escapeHtml(p.goals) || "Not provided"}</p>
+            <p><b>Work preference:</b> ${escapeHtml(p.work) || "Not provided"}</p>
 
         </div>
     `;
@@ -733,8 +780,31 @@ function editProfile() {
 
 
 /* ==============================
+   THEME (DARK / LIGHT)
+   ============================== */
+
+function applyTheme() {
+    let isDark = localStorage.getItem("theme") === "dark";
+    document.body.classList.toggle("dark", isDark);
+
+    let btn = document.getElementById("themeToggle");
+    if (btn) {
+        btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+    }
+}
+
+function toggleTheme() {
+    let isDark = !document.body.classList.contains("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    applyTheme();
+}
+
+
+/* ==============================
    START
    ============================== */
+
+applyTheme();
 
 if (user && user.onboarded) {
     openWebsite();

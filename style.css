@@ -8,6 +8,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f4f6fb;
     color: #222;
+    color-scheme: light;
 }
 
 .hidden {
@@ -241,7 +242,8 @@ nav button {
     padding: 10px;
 }
 
-nav button:hover {
+nav button:hover,
+nav button.active {
     background: #f0f0ff;
     color: #5b55e7;
 }
@@ -363,6 +365,10 @@ main {
 .card-buttons .apply {
     background: #5b55e7;
     color: white;
+}
+
+.card-buttons .apply.applied {
+    background: #2e9e5b;
 }
 
 /* QUICK ACTIONS */
@@ -560,4 +566,124 @@ footer {
     header {
         padding: 12px 20px;
     }
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page:not(.hidden),
+.auth-box,
+.onboard-box {
+    animation: fadeInUp 0.35s ease;
+}
+
+.card,
+.stat,
+.tracker-card,
+.quick button {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.card:hover,
+.stat:hover,
+.tracker-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(91, 85, 231, 0.12);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* DARK MODE */
+
+body {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+    background: #12131c;
+    color: #f1f2f6;
+    color-scheme: dark;
+}
+
+body.dark header,
+body.dark .auth-box,
+body.dark .onboard-box,
+body.dark .stat,
+body.dark .card,
+body.dark .tracker-card,
+body.dark .readiness,
+body.dark .task,
+body.dark .profile-card,
+body.dark .profile-detail,
+body.dark .quick button,
+body.dark nav {
+    background: #1c1e2e;
+    color: #f1f2f6;
+    border-color: #2d3047;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+body.dark .brand {
+    color: #8f8bff;
+}
+
+body.dark .auth-box p,
+body.dark .onboard-box p,
+body.dark .small,
+body.dark .stat p,
+body.dark .card p,
+body.dark .profile-card p,
+body.dark footer {
+    color: #a5a8c0;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select {
+    background: #25283d;
+    color: #f1f2f6;
+    border-color: #353854;
+}
+
+body.dark nav button {
+    color: #d6d8ea;
+}
+
+body.dark nav button:hover,
+body.dark nav button.active {
+    background: #2b2e4a;
+    color: #9c97ff;
+}
+
+body.dark .secondary,
+body.dark .tabs button:not(.active),
+body.dark .choice-grid button:not(.selected),
+body.dark .card-buttons .save,
+body.dark .tracker-card button,
+body.dark .menuBtn {
+    background: #262940;
+    color: #d6d8ea;
+    border-color: #353854;
+}
+
+body.dark .card .tag {
+    background: #2b2e4a;
+    color: #a7a3ff;
+}
+
+body.dark .bar,
+body.dark .progress {
+    background: #2c2f48;
 }
