@@ -321,17 +321,39 @@ function toggleMenu() {
    DASHBOARD
    ============================== */
 
+function animateCount(id, target) {
+    let el = document.getElementById(id);
+    if (!el) return;
+
+    let start = Number(el.textContent) || 0;
+    if (start === target) {
+        el.textContent = target;
+        return;
+    }
+
+    let startTime = performance.now();
+    let duration = 350;
+
+    function step(now) {
+        let progress = Math.min((now - startTime) / duration, 1);
+        el.textContent = Math.round(start + (target - start) * progress);
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        }
+    }
+
+    requestAnimationFrame(step);
+}
+
 function updateDashboard() {
 
-    document.getElementById("welcome").textContent =
-        "Welcome, " + user.name + "! 👋";
+    document.getElementById("welcome").innerHTML =
+        "Welcome, " + escapeHtml(user.name) + "! <span class=\"wave\">👋</span>";
 
-    document.getElementById("totalApps").textContent = applications.length;
-    document.getElementById("savedCount").textContent = saved.length;
-    document.getElementById("xp").textContent = xp;
-
-    document.getElementById("level").textContent =
-        Math.floor(xp / 100) + 1;
+    animateCount("totalApps", applications.length);
+    animateCount("savedCount", saved.length);
+    animateCount("xp", xp);
+    animateCount("level", Math.floor(xp / 100) + 1);
 
     let box = document.getElementById("recommended");
 
