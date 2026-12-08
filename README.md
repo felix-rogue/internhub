@@ -21,13 +21,30 @@ Everything runs directly in the browser using `localStorage`, so no backend or d
 
 - **Login & Sign Up:** Simple authentication flow with form validation saved in `localStorage`.
 - **4-Step Onboarding:** Collects user status (College Student, School Student, etc.), basic details, education background, and career interests.
-- **Dashboard:** Displays a welcome message, total applications, saved internships count, XP earned, current level, and recommended opportunities.
-- **Explore Internships:** Search bar and category filter (*Web Development*, *Data Science*, *AI / ML*, *Finance*, *Marketing*).
+- **Dashboard:** Displays a personalized welcome banner, animated stats (applications, saved internships, XP, level), and recommended opportunities matched to your profile.
+- **Explore Internships:** Search bar, category filter (*Web Development*, *Data Science*, *AI / ML*, *Finance*, *Marketing*), and work mode filter (*Remote*, *Hybrid*, *On-site*).
+- **Internship Details Popup:** Click **View Details** on any card to open a modal with the role description, required skills, and quick Save/Apply actions.
 - **Saved Internships:** Bookmark internships for later.
 - **Application Tracker:** Update the status of each application (*Applied*, *Under Review*, *Interview*, *Selected*, *Rejected*) or remove entries.
-- **Career Readiness:** Interactive checklist with a live progress bar that awards XP as tasks are completed.
+- **Career Readiness:** Interactive checklist with an animated progress bar that awards XP as tasks are completed.
 - **Profile Page:** View and edit personal, educational, and career details anytime.
+- **Dark / Light Mode Toggle:** Switch themes anytime from the navbar (saved in `localStorage`).
 - **Responsive Design:** Works on both desktop and mobile screens with a collapsible navigation menu.
+
+---
+
+## Recent Updates & What We Learned
+
+As 1st-year B.Tech students learning web development, we kept improving the site as we learned new HTML, CSS, and JavaScript concepts:
+
+- **CSS Animations & UI Polish:** Added `@keyframes` animations (waving hand emoji, hero banner shine sweep, floating login logo, staggered card fade-ins, and smooth hover lifts), colored company initial badges on cards, a subtle radial/dot backdrop on the login & onboarding screens, and larger logo sizing so our logo is clearly visible.
+- **Dark / Light Theme:** Learned how to toggle CSS classes (`body.dark`) with JavaScript and save theme preferences in `localStorage`.
+- **Interactive Modal & Filters:** Built a blurred popup modal (`#detailsModal`) that closes with `✕`, clicking outside, or pressing `Esc`, plus a Work Mode filter (`Remote`, `Hybrid`, `On-site`).
+- **JavaScript & Bug Fixes:**
+  - Added smooth number count-up animations (`requestAnimationFrame`) and a floating `+XP!` toast when earning XP.
+  - Made Dashboard recommendations adapt to the user's onboarding skills, interests, and preferred work mode.
+  - Added `Applied ✓` button states across all pages and active tab highlighting in the navbar.
+  - Fixed new signups so they start with fresh stats (`0` XP/applications) instead of keeping previous user data, and added HTML escaping (`escapeHtml`) for safer profile rendering.
 
 ---
 
