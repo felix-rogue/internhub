@@ -12,7 +12,10 @@ let internships = [
         category: "Web Development",
         location: "Remote",
         duration: "3 Months",
-        stipend: "₹10,000/month"
+        stipend: "₹10,000/month",
+        badgeColor: "#5b55e7",
+        description: "Build responsive user interfaces, collaborate with UI designers, and implement interactive components for our web platform.",
+        skills: ["HTML5", "CSS3", "JavaScript", "Responsive Design"]
     },
     {
         id: 2,
@@ -21,7 +24,10 @@ let internships = [
         category: "Data Science",
         location: "Hybrid",
         duration: "2 Months",
-        stipend: "₹8,000/month"
+        stipend: "₹8,000/month",
+        badgeColor: "#0ea5e9",
+        description: "Clean and analyze datasets, build visual dashboards, and help product teams turn raw metrics into actionable insights.",
+        skills: ["Python", "SQL", "Excel", "Data Visualization"]
     },
     {
         id: 3,
@@ -30,7 +36,10 @@ let internships = [
         category: "AI / ML",
         location: "Remote",
         duration: "3 Months",
-        stipend: "₹15,000/month"
+        stipend: "₹15,000/month",
+        badgeColor: "#8b5cf6",
+        description: "Train and evaluate machine learning models, experiment with NLP pipelines, and assist engineers with dataset preprocessing.",
+        skills: ["Python", "Machine Learning", "NumPy", "Pandas"]
     },
     {
         id: 4,
@@ -39,7 +48,10 @@ let internships = [
         category: "Finance",
         location: "On-site",
         duration: "2 Months",
-        stipend: "₹12,000/month"
+        stipend: "₹12,000/month",
+        badgeColor: "#10b981",
+        description: "Assist the corporate finance team with budgeting, financial modeling, market research, and weekly performance reports.",
+        skills: ["Financial Modeling", "Excel", "Accounting", "Research"]
     },
     {
         id: 5,
@@ -48,7 +60,10 @@ let internships = [
         category: "Marketing",
         location: "Hybrid",
         duration: "3 Months",
-        stipend: "₹7,000/month"
+        stipend: "₹7,000/month",
+        badgeColor: "#f59e0b",
+        description: "Plan social media campaigns, write engaging copy, track campaign analytics, and support student outreach initiatives.",
+        skills: ["Content Writing", "Social Media", "SEO", "Analytics"]
     },
     {
         id: 6,
@@ -57,7 +72,10 @@ let internships = [
         category: "Web Development",
         location: "Remote",
         duration: "6 Months",
-        stipend: "₹12,000/month"
+        stipend: "₹12,000/month",
+        badgeColor: "#ec4899",
+        description: "Work on full-stack web features, fix UI bugs, optimize page performance, and integrate REST APIs with modern web tools.",
+        skills: ["HTML", "CSS", "JavaScript", "Git & GitHub"]
     }
 ];
 
@@ -392,11 +410,16 @@ function internshipCard(item) {
     let isApplied = applications.some(function(x) {
         return x.id === item.id;
     });
+    let initial = item.company ? item.company.charAt(0).toUpperCase() : "I";
+    let color = item.badgeColor || "#5b55e7";
 
     return `
         <div class="card">
 
-            <h3>${item.title}</h3>
+            <div class="card-header">
+                <div class="company-badge" style="background: ${color};">${initial}</div>
+                <h3>${item.title}</h3>
+            </div>
 
             <p><b>Company:</b> ${item.company}</p>
             <p><b>Location:</b> ${item.location}</p>
@@ -409,6 +432,10 @@ function internshipCard(item) {
 
                 <button class="save" onclick="saveInternship(${item.id})">
                     ${isSaved ? "Saved ✓" : "Save"}
+                </button>
+
+                <button class="details" onclick="openDetails(${item.id})">
+                    View Details
                 </button>
 
                 <button class="apply ${isApplied ? "applied" : ""}" onclick="applyInternship(${item.id})">
@@ -426,6 +453,7 @@ function renderInternships() {
 
     let search = document.getElementById("searchInput")?.value.toLowerCase() || "";
     let cat = document.getElementById("category")?.value || "All";
+    let workMode = document.getElementById("workMode")?.value || "All";
 
     let box = document.getElementById("internshipCards");
 
@@ -439,13 +467,86 @@ function renderInternships() {
             item.category.toLowerCase().includes(search);
 
         let matchCat = cat === "All" || item.category === cat;
+        let matchMode = workMode === "All" || item.location === workMode;
 
-        if (matchSearch && matchCat) {
+        if (matchSearch && matchCat && matchMode) {
             box.innerHTML += internshipCard(item);
         }
 
     });
+
+    if (!box.innerHTML) {
+        box.innerHTML = "<p>No internships match your search or filters.</p>";
+    }
 }
+
+
+function openDetails(id) {
+
+    let item = internships.find(function(x) {
+        return x.id === id;
+    });
+
+    if (!item) return;
+
+    let isApplied = applications.some(function(x) {
+        return x.id === item.id;
+    });
+    let isSaved = saved.includes(item.id);
+    let initial = item.company ? item.company.charAt(0).toUpperCase() : "I";
+    let color = item.badgeColor || "#5b55e7";
+
+    let skillsHtml = (item.skills || []).map(function(skill) {
+        return `<span class="skill-chip">${escapeHtml(skill)}</span>`;
+    }).join("");
+
+    document.getElementById("modalContent").innerHTML = `
+        <div class="card-header">
+            <div class="company-badge" style="background: ${color};">${initial}</div>
+            <div>
+                <h2>${escapeHtml(item.title)}</h2>
+                <p><b>${escapeHtml(item.company)}</b> &bull; ${escapeHtml(item.location)}</p>
+            </div>
+        </div>
+
+        <span class="tag">${escapeHtml(item.category)}</span>
+
+        <p class="modal-desc">${escapeHtml(item.description || "")}</p>
+
+        <p><b>Duration:</b> ${escapeHtml(item.duration)} &nbsp;|&nbsp; <b>Stipend:</b> ${escapeHtml(item.stipend)}</p>
+
+        <p style="margin-top: 14px;"><b>Required Skills:</b></p>
+        <div class="modal-skills">${skillsHtml}</div>
+
+        <div class="card-buttons">
+            <button class="save" onclick="saveInternship(${item.id}); openDetails(${item.id});">
+                ${isSaved ? "Saved ✓" : "Save"}
+            </button>
+            <button class="apply ${isApplied ? "applied" : ""}" onclick="applyInternship(${item.id}); openDetails(${item.id});">
+                ${isApplied ? "Applied ✓" : "Apply Now"}
+            </button>
+        </div>
+    `;
+
+    document.getElementById("detailsModal").classList.remove("hidden");
+}
+
+
+function closeDetails(event) {
+
+    if (event && event.target !== document.getElementById("detailsModal")) {
+        return;
+    }
+
+    document.getElementById("detailsModal").classList.add("hidden");
+}
+
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeDetails();
+    }
+});
 
 
 /* ==============================

@@ -209,6 +209,13 @@
                         <option value="Finance">Finance</option>
                         <option value="Marketing">Marketing</option>
                     </select>
+
+                    <select id="workMode" onchange="renderInternships()">
+                        <option value="All">All Work Modes</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="On-site">On-site</option>
+                    </select>
                 </div>
 
                 <div id="internshipCards" class="cards"></div>
@@ -264,6 +271,14 @@
 
     </section>
 
+</div>
+
+<!-- INTERNSHIP DETAILS MODAL -->
+<div id="detailsModal" class="modal-overlay hidden" onclick="closeDetails(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeDetails()" aria-label="Close details">✕</button>
+        <div id="modalContent"></div>
+    </div>
 </div>
 
 <script src="script.js"></script>
