@@ -1156,12 +1156,50 @@ body.dark .task.done .task-badge {
 .stat {
     transform-style: preserve-3d;
     will-change: transform;
+    border-bottom: 4px solid #5b55e7;
+    box-shadow: 0 8px 20px rgba(91, 85, 231, 0.08);
+    animation: card3DIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, statFloat3D 4.5s ease-in-out infinite 0.6s;
+}
+
+.stats .stat:nth-child(2) { animation-delay: 0.08s, 0.9s; }
+.stats .stat:nth-child(3) { animation-delay: 0.16s, 1.2s; }
+.stats .stat:nth-child(4) { animation-delay: 0.24s, 1.5s; }
+
+@keyframes statFloat3D {
+    0%, 100% {
+        transform: perspective(900px) rotateX(0deg) translateY(0px);
+    }
+    50% {
+        transform: perspective(900px) rotateX(3deg) translateY(-4px);
+    }
+}
+
+.hero {
+    transform-style: preserve-3d;
+    will-change: transform;
+    box-shadow: 0 14px 32px rgba(91, 85, 231, 0.28);
+    animation: gradientShift 6s ease infinite, card3DIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero h1 {
+    transform: translateZ(26px);
+}
+
+.hero p {
+    transform: translateZ(16px);
 }
 
 .card .company-badge,
-.card .tag,
-.stat h2 {
+.card .tag {
     transform: translateZ(14px);
+}
+
+.stat h2 {
+    transform: translateZ(22px);
+}
+
+.stat p {
+    transform: translateZ(10px);
 }
 
 /* PROFILE COMPLETION */

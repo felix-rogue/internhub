@@ -1109,22 +1109,23 @@ function toggleTheme() {
 
 function init3DTilt() {
     document.addEventListener("mousemove", function(e) {
-        let card = e.target.closest(".card, .stat");
+        let card = e.target.closest(".card, .stat, .hero");
         if (!card) return;
 
         let rect = card.getBoundingClientRect();
         let x = (e.clientX - rect.left) / rect.width - 0.5;
         let y = (e.clientY - rect.top) / rect.height - 0.5;
 
-        let rotateX = (-y * 10).toFixed(2);
-        let rotateY = (x * 10).toFixed(2);
+        let intensity = card.classList.contains("hero") ? 6 : 12;
+        let rotateX = (-y * intensity).toFixed(2);
+        let rotateY = (x * intensity).toFixed(2);
 
         card.style.transform =
             "perspective(900px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg) translateY(-6px)";
     });
 
     document.addEventListener("mouseout", function(e) {
-        let card = e.target.closest(".card, .stat");
+        let card = e.target.closest(".card, .stat, .hero");
         if (card && !card.contains(e.relatedTarget)) {
             card.style.transform = "";
         }
