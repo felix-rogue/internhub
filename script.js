@@ -90,6 +90,8 @@ let tasks = [
 ];
 
 let completed = JSON.parse(localStorage.getItem("completed")) || [];
+let awardedTasks = JSON.parse(localStorage.getItem("awardedTasks")) || completed.slice();
+let exploredInternships = localStorage.getItem("exploredInternships") === "true";
 let saved = JSON.parse(localStorage.getItem("saved")) || [];
 let applications = JSON.parse(localStorage.getItem("applications")) || [];
 let xp = Number(localStorage.getItem("xp")) || 0;
@@ -149,12 +151,16 @@ function signup() {
     };
 
     completed = [];
+    awardedTasks = [];
+    exploredInternships = false;
     saved = [];
     applications = [];
     xp = 0;
 
     localStorage.setItem("user", JSON.stringify(user));
     localStorage.setItem("completed", JSON.stringify(completed));
+    localStorage.setItem("awardedTasks", JSON.stringify(awardedTasks));
+    localStorage.setItem("exploredInternships", "false");
     localStorage.setItem("saved", JSON.stringify(saved));
     localStorage.setItem("applications", JSON.stringify(applications));
     localStorage.setItem("xp", xp);
@@ -294,6 +300,7 @@ function openWebsite() {
     document.getElementById("onboarding").classList.add("hidden");
     document.getElementById("main").classList.remove("hidden");
 
+    autoUpdateTasks();
     updateDashboard();
     renderInternships();
     renderSaved();
@@ -327,6 +334,14 @@ function page(name) {
     });
 
     document.getElementById("nav").classList.remove("show");
+
+    if (name === "internships" && !exploredInternships) {
+        exploredInternships = true;
+        localStorage.setItem("exploredInternships", "true");
+        autoUpdateTasks();
+    } else if (name === "career") {
+        autoUpdateTasks();
+    }
 }
 
 
@@ -585,6 +600,7 @@ function saveInternship(id) {
 
     localStorage.setItem("saved", JSON.stringify(saved));
 
+    autoUpdateTasks();
     renderInternships();
     renderSaved();
     updateDashboard();
@@ -646,6 +662,7 @@ function applyInternship(id) {
 
     earnXP(20);
 
+    autoUpdateTasks();
     renderTracker();
     renderInternships();
     renderSaved();
@@ -785,6 +802,41 @@ function earnXP(amount) {
    CAREER TASKS
    ============================== */
 
+function autoUpdateTasks() {
+    if (!user) return;
+
+    let p = user.profile || {};
+    let autoRules = [
+        Boolean(user.onboarded),
+        Boolean(p.skills && p.skills.trim()),
+        Boolean(exploredInternships),
+        saved.length > 0,
+        applications.length > 0,
+        Boolean(p.goals && p.goals.trim())
+    ];
+
+    let changed = false;
+
+    autoRules.forEach(function(isMet, index) {
+        if (isMet && !completed.includes(index)) {
+            completed.push(index);
+            changed = true;
+            if (!awardedTasks.includes(index)) {
+                awardedTasks.push(index);
+                earnXP(15);
+            }
+        }
+    });
+
+    if (changed) {
+        localStorage.setItem("completed", JSON.stringify(completed));
+        localStorage.setItem("awardedTasks", JSON.stringify(awardedTasks));
+    }
+
+    renderTasks();
+}
+
+
 function renderTasks() {
 
     let box = document.getElementById("tasks");
@@ -794,9 +846,11 @@ function renderTasks() {
     tasks.forEach(function(task, index) {
 
         let isDone = completed.includes(index);
+        let isAuto = index < 6;
+        let badgeText = isDone ? (isAuto ? "Auto ✓" : "Done ✓") : "+15 XP";
 
         box.innerHTML += `
-            <div class="task">
+            <div class="task ${isDone ? "done" : ""}" style="animation-delay: ${index * 0.05}s;">
 
                 <label>
 
@@ -804,9 +858,11 @@ function renderTasks() {
                         ${isDone ? "checked" : ""}
                         onchange="completeTask(${index}, this.checked)">
 
-                    ${task}
+                    <span>${escapeHtml(task)}</span>
 
                 </label>
+
+                <span class="task-badge">${badgeText}</span>
 
             </div>
         `;
@@ -821,7 +877,11 @@ function completeTask(index, checked) {
     if (checked && !completed.includes(index)) {
 
         completed.push(index);
-        earnXP(15);
+        if (!awardedTasks.includes(index)) {
+            awardedTasks.push(index);
+            localStorage.setItem("awardedTasks", JSON.stringify(awardedTasks));
+            earnXP(15);
+        }
 
     } else if (!checked) {
 
@@ -841,8 +901,20 @@ function updateReadiness() {
     let percent = Math.round((completed.length / tasks.length) * 100);
 
     document.getElementById("readinessPercent").textContent = percent + "%";
-
     document.getElementById("readinessBar").style.width = percent + "%";
+
+    let statusEl = document.getElementById("readinessStatus");
+    if (statusEl) {
+        if (percent === 100) {
+            statusEl.textContent = "Career Ready 🚀";
+        } else if (percent >= 70) {
+            statusEl.textContent = "Almost Ready!";
+        } else if (percent >= 35) {
+            statusEl.textContent = "Building Momentum";
+        } else {
+            statusEl.textContent = "Getting Started";
+        }
+    }
 }
 
 
@@ -945,6 +1017,7 @@ function editProfile() {
 
     localStorage.setItem("user", JSON.stringify(user));
 
+    autoUpdateTasks();
     renderProfile();
     updateDashboard();
 
@@ -974,10 +1047,40 @@ function toggleTheme() {
 
 
 /* ==============================
+   3D CARD TILT INTERACTION
+   ============================== */
+
+function init3DTilt() {
+    document.addEventListener("mousemove", function(e) {
+        let card = e.target.closest(".card, .stat");
+        if (!card) return;
+
+        let rect = card.getBoundingClientRect();
+        let x = (e.clientX - rect.left) / rect.width - 0.5;
+        let y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        let rotateX = (-y * 10).toFixed(2);
+        let rotateY = (x * 10).toFixed(2);
+
+        card.style.transform =
+            "perspective(900px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg) translateY(-6px)";
+    });
+
+    document.addEventListener("mouseout", function(e) {
+        let card = e.target.closest(".card, .stat");
+        if (card && !card.contains(e.relatedTarget)) {
+            card.style.transform = "";
+        }
+    });
+}
+
+
+/* ==============================
    START
    ============================== */
 
 applyTheme();
+init3DTilt();
 
 if (user && user.onboarded) {
     openWebsite();

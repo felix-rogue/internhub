@@ -1007,3 +1007,130 @@ body.dark .tracker-meta {
     margin: 10px 0 6px;
     font-family: inherit;
 }
+
+/* INTERACTIVE CAREER READINESS */
+
+.readiness-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.readiness-status {
+    background: #efefff;
+    color: #5b55e7;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body.dark .readiness-status {
+    background: #2b2e4a;
+    color: #a7a3ff;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-left: 4px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.3s ease;
+    cursor: pointer;
+}
+
+.task:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 20px rgba(91, 85, 231, 0.12);
+}
+
+.task.done {
+    border-left-color: #2e9e5b;
+    background: #f5fcf7;
+}
+
+body.dark .task.done {
+    background: #1b2b25;
+    border-left-color: #34d399;
+}
+
+.task label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    flex: 1;
+}
+
+.task-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 16px;
+    background: #f0f0ff;
+    color: #5b55e7;
+    white-space: nowrap;
+}
+
+.task.done .task-badge {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+body.dark .task-badge {
+    background: #2b2e4a;
+    color: #a7a3ff;
+}
+
+body.dark .task.done .task-badge {
+    background: #14532d;
+    color: #86efac;
+}
+
+/* 3D ANIMATIONS */
+
+@keyframes card3DIn {
+    from {
+        opacity: 0;
+        transform: perspective(900px) rotateX(14deg) translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) translateY(0);
+    }
+}
+
+@keyframes float3D {
+    0%, 100% {
+        transform: perspective(600px) rotateY(-5deg) translateY(0px);
+    }
+    50% {
+        transform: perspective(600px) rotateY(5deg) translateY(-7px);
+    }
+}
+
+.auth-box .logo {
+    animation: float3D 4s ease-in-out infinite;
+}
+
+.cards .card {
+    animation: card3DIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.task {
+    animation: card3DIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stat {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.card .company-badge,
+.card .tag,
+.stat h2 {
+    transform: translateZ(14px);
+}
