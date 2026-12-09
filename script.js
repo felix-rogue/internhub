@@ -741,6 +741,7 @@ function changeStatus(index, value) {
 
     localStorage.setItem("applications", JSON.stringify(applications));
 
+    autoUpdateTasks();
     renderTracker();
 }
 
@@ -759,6 +760,7 @@ function removeApplication(index) {
 
     localStorage.setItem("applications", JSON.stringify(applications));
 
+    autoUpdateTasks();
     renderTracker();
     renderInternships();
     renderSaved();
@@ -807,7 +809,7 @@ function autoUpdateTasks() {
 
     let p = user.profile || {};
     let autoRules = [
-        Boolean(user.onboarded),
+        Boolean((p.age && String(p.age).trim()) && (p.location && p.location.trim()) && (p.bio && p.bio.trim())),
         Boolean(p.skills && p.skills.trim()),
         Boolean(exploredInternships),
         saved.length > 0,
@@ -816,12 +818,11 @@ function autoUpdateTasks() {
         Boolean((p.college && p.college.trim()) || (p.school && p.school.trim()) || (p.degree && p.degree.trim()))
     ];
 
-    let changed = false;
+    let newCompleted = [];
 
     autoRules.forEach(function(isMet, index) {
-        if (isMet && !completed.includes(index)) {
-            completed.push(index);
-            changed = true;
+        if (isMet) {
+            newCompleted.push(index);
             if (!awardedTasks.includes(index)) {
                 awardedTasks.push(index);
                 earnXP(15);
@@ -829,10 +830,9 @@ function autoUpdateTasks() {
         }
     });
 
-    if (changed) {
-        localStorage.setItem("completed", JSON.stringify(completed));
-        localStorage.setItem("awardedTasks", JSON.stringify(awardedTasks));
-    }
+    completed = newCompleted;
+    localStorage.setItem("completed", JSON.stringify(completed));
+    localStorage.setItem("awardedTasks", JSON.stringify(awardedTasks));
 
     renderTasks();
 }
