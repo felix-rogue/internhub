@@ -86,7 +86,7 @@ let tasks = [
     "Save an internship",
     "Apply for an internship",
     "Update your career goals",
-    "Prepare your resume"
+    "Add education details"
 ];
 
 let completed = JSON.parse(localStorage.getItem("completed")) || [];
@@ -812,7 +812,8 @@ function autoUpdateTasks() {
         Boolean(exploredInternships),
         saved.length > 0,
         applications.length > 0,
-        Boolean(p.goals && p.goals.trim())
+        Boolean(p.goals && p.goals.trim()),
+        Boolean((p.college && p.college.trim()) || (p.school && p.school.trim()) || (p.degree && p.degree.trim()))
     ];
 
     let changed = false;
@@ -840,27 +841,23 @@ function autoUpdateTasks() {
 function renderTasks() {
 
     let box = document.getElementById("tasks");
+    let taskTargets = ["profile", "profile", "internships", "internships", "internships", "profile", "profile"];
 
     box.innerHTML = "";
 
     tasks.forEach(function(task, index) {
 
         let isDone = completed.includes(index);
-        let isAuto = index < 6;
-        let badgeText = isDone ? (isAuto ? "Auto ✓" : "Done ✓") : "+15 XP";
+        let badgeText = isDone ? "Auto ✓" : "+15 XP";
+        let targetPage = taskTargets[index] || "dashboard";
 
         box.innerHTML += `
-            <div class="task ${isDone ? "done" : ""}" style="animation-delay: ${index * 0.05}s;">
+            <div class="task ${isDone ? "done" : ""}" style="animation-delay: ${index * 0.05}s;" onclick="page('${targetPage}')">
 
-                <label>
-
-                    <input type="checkbox"
-                        ${isDone ? "checked" : ""}
-                        onchange="completeTask(${index}, this.checked)">
-
+                <div class="task-left">
+                    <span class="task-icon">${isDone ? "✓" : "○"}</span>
                     <span>${escapeHtml(task)}</span>
-
-                </label>
+                </div>
 
                 <span class="task-badge">${badgeText}</span>
 

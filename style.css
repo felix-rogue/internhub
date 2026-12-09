@@ -1056,11 +1056,40 @@ body.dark .task.done {
     border-left-color: #34d399;
 }
 
-.task label {
+.task-left {
     display: flex;
     align-items: center;
-    cursor: pointer;
+    gap: 12px;
     flex: 1;
+}
+
+.task-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    background: #eee;
+    color: #777;
+    flex-shrink: 0;
+}
+
+.task.done .task-icon {
+    background: #2e9e5b;
+    color: white;
+}
+
+body.dark .task-icon {
+    background: #2b2e4a;
+    color: #a5a8c0;
+}
+
+body.dark .task.done .task-icon {
+    background: #22c55e;
+    color: #0b1b12;
 }
 
 .task-badge {
