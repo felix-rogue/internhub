@@ -921,25 +921,36 @@ function updateReadiness() {
 
     let graphEl = document.getElementById("readinessGraph");
     if (graphEl) {
+        let p = (user && user.profile) ? user.profile : {};
+        let profileFields = [
+            p.age, p.location, p.bio,
+            p.school, p.class10, p.class12,
+            p.college, p.degree, p.branch, p.year, p.graduation,
+            p.skills, p.interests, p.roles, p.goals, p.work
+        ];
+        let filledFields = profileFields.filter(function(val) {
+            return val && String(val).trim() !== "";
+        }).length;
+
+        let profilePct = Math.round((filledFields / profileFields.length) * 100);
+        let explorePct = Math.min(100, Math.round((((exploredInternships ? 1 : 0) + saved.length) / (1 + internships.length)) * 100));
+        let appsPct = Math.min(100, Math.round((applications.length / internships.length) * 100));
+
         let groups = [
-            { label: "Profile & Goals", indices: [0, 1, 5, 6] },
-            { label: "Exploration", indices: [2, 3] },
-            { label: "Applications", indices: [4] }
+            { label: "Profile & Goals", pct: profilePct },
+            { label: "Exploration", pct: explorePct },
+            { label: "Applications", pct: appsPct }
         ];
 
         graphEl.innerHTML = groups.map(function(g) {
-            let done = g.indices.filter(function(i) {
-                return completed.includes(i);
-            }).length;
-            let pct = Math.round((done / g.indices.length) * 100);
             return `
                 <div class="graph-item">
                     <div class="graph-label">
                         <span>${g.label}</span>
-                        <b>${pct}%</b>
+                        <b>${g.pct}%</b>
                     </div>
                     <div class="graph-track">
-                        <div class="graph-fill" style="width: ${pct}%;"></div>
+                        <div class="graph-fill" style="width: ${g.pct}%;"></div>
                     </div>
                 </div>
             `;
