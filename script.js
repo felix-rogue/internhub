@@ -928,6 +928,22 @@ function renderProfile() {
     document.getElementById("profileStatus").textContent =
         p.status || "Profile";
 
+    let profileFields = [
+        p.age, p.location, p.bio,
+        p.school, p.class10, p.class12,
+        p.college, p.degree, p.branch, p.year, p.graduation,
+        p.skills, p.interests, p.roles, p.goals, p.work
+    ];
+    let filledCount = profileFields.filter(function(val) {
+        return val && String(val).trim() !== "";
+    }).length;
+    let profilePercent = Math.round((filledCount / profileFields.length) * 100);
+
+    let percentEl = document.getElementById("profilePercent");
+    let barEl = document.getElementById("profileBar");
+    if (percentEl) percentEl.textContent = profilePercent + "%";
+    if (barEl) barEl.style.width = profilePercent + "%";
+
     let box = document.getElementById("profileDetails");
 
     box.innerHTML = `
