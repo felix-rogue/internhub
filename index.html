@@ -247,12 +247,27 @@
                 <p>Complete tasks to improve your career profile.</p>
 
                 <div class="readiness">
-                    <div class="readiness-top">
-                        <h2 id="readinessPercent">0%</h2>
-                        <span id="readinessStatus" class="readiness-status"></span>
-                    </div>
-                    <div class="bar">
-                        <div id="readinessBar"></div>
+                    <div class="readiness-layout">
+                        <div class="ring-wrap">
+                            <svg class="ring-svg" viewBox="0 0 100 100">
+                                <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+                                <circle id="readinessRing" class="ring-progress" cx="50" cy="50" r="42"></circle>
+                            </svg>
+                            <div class="ring-label">
+                                <h2 id="readinessPercent">0%</h2>
+                            </div>
+                        </div>
+
+                        <div class="readiness-info">
+                            <div class="readiness-top">
+                                <h3>Overall Readiness</h3>
+                                <span id="readinessStatus" class="readiness-status"></span>
+                            </div>
+                            <div class="bar">
+                                <div id="readinessBar"></div>
+                            </div>
+                            <div id="readinessGraph" class="readiness-graph"></div>
+                        </div>
                     </div>
                 </div>
 

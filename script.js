@@ -900,6 +900,12 @@ function updateReadiness() {
     document.getElementById("readinessPercent").textContent = percent + "%";
     document.getElementById("readinessBar").style.width = percent + "%";
 
+    let ring = document.getElementById("readinessRing");
+    if (ring) {
+        let circumference = 263.89;
+        ring.style.strokeDashoffset = circumference - (percent / 100) * circumference;
+    }
+
     let statusEl = document.getElementById("readinessStatus");
     if (statusEl) {
         if (percent === 100) {
@@ -911,6 +917,33 @@ function updateReadiness() {
         } else {
             statusEl.textContent = "Getting Started";
         }
+    }
+
+    let graphEl = document.getElementById("readinessGraph");
+    if (graphEl) {
+        let groups = [
+            { label: "Profile & Goals", indices: [0, 1, 5, 6] },
+            { label: "Exploration", indices: [2, 3] },
+            { label: "Applications", indices: [4] }
+        ];
+
+        graphEl.innerHTML = groups.map(function(g) {
+            let done = g.indices.filter(function(i) {
+                return completed.includes(i);
+            }).length;
+            let pct = Math.round((done / g.indices.length) * 100);
+            return `
+                <div class="graph-item">
+                    <div class="graph-label">
+                        <span>${g.label}</span>
+                        <b>${pct}%</b>
+                    </div>
+                    <div class="graph-track">
+                        <div class="graph-fill" style="width: ${pct}%;"></div>
+                    </div>
+                </div>
+            `;
+        }).join("");
     }
 }
 

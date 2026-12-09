@@ -1186,3 +1186,128 @@ body.dark .profile-progress strong {
     animation: gradientShift 3s linear infinite;
     transition: width 0.5s ease;
 }
+
+/* CAREER READINESS PERCENTAGE GRAPH */
+
+.readiness-layout {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.ring-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+.ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-bg {
+    fill: none;
+    stroke: #eee;
+    stroke-width: 10;
+}
+
+body.dark .ring-bg {
+    stroke: #2c2f48;
+}
+
+.ring-progress {
+    fill: none;
+    stroke: #5b55e7;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 263.89;
+    stroke-dashoffset: 263.89;
+    transition: stroke-dashoffset 0.6s ease;
+}
+
+.ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-label h2 {
+    font-size: 22px;
+    color: #5b55e7;
+}
+
+body.dark .ring-label h2 {
+    color: #a7a3ff;
+}
+
+.readiness-info {
+    flex: 1;
+}
+
+.readiness-graph {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.graph-item {
+    background: #f8f8ff;
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+
+body.dark .graph-item {
+    background: #25283d;
+}
+
+.graph-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: #555;
+}
+
+body.dark .graph-label {
+    color: #c7c9dc;
+}
+
+.graph-track {
+    width: 100%;
+    height: 7px;
+    background: #e5e5f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body.dark .graph-track {
+    background: #171926;
+}
+
+.graph-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: #5b55e7;
+    transition: width 0.5s ease;
+}
+
+@media (max-width: 650px) {
+    .readiness-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ring-wrap {
+        margin: 0 auto;
+    }
+
+    .readiness-graph {
+        grid-template-columns: 1fr;
+    }
+}
