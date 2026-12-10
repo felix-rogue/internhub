@@ -3,223 +3,392 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>InternHub | Student Internship Matching &amp; Application Tracker</title>
-    <link rel="icon" type="image/png" href="../Images/logo-book.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <title>InternHub | Discover Your Future</title>
     <link rel="stylesheet" href="../CSS/style.css">
-    <script src="../JS/app.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="container navbar">
-            <a href="index.html" class="logo">
-                <img src="../Images/logo-book.png" alt="InternHub logo" class="logo-img">
-                <span>Intern<span class="accent">Hub</span></span>
-            </a>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
 
-            <nav>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="explore.html">Explore</a></li>
-                    <li><a href="applications.html">My Applications <span class="nav-count hidden" id="nav-app-count">0</span></a></li>
-                    <li><a href="profile.html">Profile</a></li>
-                    <li><a href="login.html" class="nav-btn">Login / Sign Up</a></li>
-                </ul>
-            </nav>
+    <!-- NAVIGATION -->
+    <header class="topbar" id="topbar">
+        <a href="#" class="brand" onclick="showPage('dashboard'); return false;">
+            <span class="brand-icon">I</span>
+            Intern<span>Hub</span>
+        </a>
 
-            <div class="nav-actions">
-                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Dark</button>
-                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
-            </div>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+        <nav id="navigation">
+            <a href="#" class="nav-link" data-page="dashboard" onclick="showPage('dashboard'); return false;">Dashboard</a>
+            <a href="#" class="nav-link" data-page="internships" onclick="showPage('internships'); return false;">Explore</a>
+            <a href="#" class="nav-link" data-page="upcoming" onclick="showPage('upcoming'); return false;">Upcoming</a>
+            <a href="#" class="nav-link" data-page="saved" onclick="showPage('saved'); return false;">Saved</a>
+            <a href="#" class="nav-link" data-page="tracker" onclick="showPage('tracker'); return false;">Tracker</a>
+            <a href="#" class="nav-link" data-page="readiness" onclick="showPage('readiness'); return false;">Readiness</a>
+            <a href="#" class="nav-link" data-page="profile" onclick="showPage('profile'); return false;">Profile</a>
+        </nav>
+
+        <div class="topbar-user">
+            <span class="online-dot"></span>
+            <span id="navUserName">Student</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <div class="hero-brand">
-                        <img src="../Images/logo-book.png" alt="InternHub logo" class="hero-logo-img">
-                        <span class="hero-brand-name">Intern<span class="accent">Hub</span></span>
+    <main class="container">
+
+        <!-- LOGIN / SIGNUP -->
+        <section class="page" id="login">
+            <div class="auth-layout">
+                <div class="auth-info">
+                    <p class="eyebrow">WELCOME TO INTERNHUB</p>
+                    <h1>Your next big opportunity<br><span>starts here.</span></h1>
+                    <p>Discover internships, develop your skills and turn your ambitions into real opportunities.</p>
+
+                    <div class="auth-benefits">
+                        <p>✦ Discover exciting internships</p>
+                        <p>✦ Track your applications</p>
+                        <p>✦ Earn XP and unlock achievements</p>
                     </div>
-                    <br>
-                    <span class="badge">Student Internship &amp; Readiness Platform</span>
-                    <h1>Find Internships That Actually Fit Your Profile.</h1>
-                    <p class="hero-desc">
-                        InternHub matches your degree, technical skills, preferred role, and work mode with curated
-                        internships, highlights missing requirements, and tracks every application in one workspace.
-                    </p>
+                </div>
 
-                    <div class="hero-buttons">
-                        <a href="explore.html" class="btn btn-primary">Explore Internships</a>
-                        <a href="login.html" class="btn btn-secondary">Create Student Account</a>
+                <div class="auth-card">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" id="loginTab" onclick="authMode('login')">Login</button>
+                        <button class="auth-tab" id="signupTab" onclick="authMode('signup')">Sign up</button>
                     </div>
 
-                    <blockquote class="promise-box">
-                        &ldquo;Understand which opportunities fit you, identify what skills are missing, and stay organized from shortlist to offer.&rdquo;
-                    </blockquote>
+                    <h2 id="authTitle">Welcome back!</h2>
+                    <p class="muted" id="authSubtitle">Log in to continue your journey.</p>
+
+                    <form id="authForm">
+                        <label id="authNameLabel" class="hidden">Full name
+                            <input id="authName" type="text" placeholder="Enter your name">
+                        </label>
+
+                        <label>Email address
+                            <input id="authEmail" type="email" placeholder="name@example.com" required>
+                        </label>
+
+                        <label>Password
+                            <input id="authPassword" type="password" placeholder="Minimum 6 characters" required minlength="6">
+                        </label>
+
+                        <button class="primary-btn auth-submit" type="submit">Login ↗</button>
+                        <p id="authMessage"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="page" id="dashboard">
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">YOUR CAREER STARTS HERE</p>
+                    <h1>Build your future.<br><span>One opportunity at a time.</span></h1>
+                    <p class="hero-description">Discover internships, develop skills and turn your ambitions into real opportunities.</p>
+                    <button class="primary-btn" onclick="showPage('internships')">Explore internships ↗</button>
                 </div>
 
-                <aside class="preview-card" id="home-live-preview" aria-label="Student dashboard summary">
-                    <div class="preview-topbar">
-                        <span>STUDENT PORTAL</span>
-                        <span>Loading</span>
+                <div class="hero-visual">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="hero-symbol">IH</div>
+                    <div class="floating-tag tag-one">✦ Learn</div>
+                    <div class="floating-tag tag-two">↗ Grow</div>
+                    <div class="floating-tag tag-three">⚡ Achieve</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h2>Your progress</h2>
+                </div>
+                <span class="muted">Keep moving forward.</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card purple">
+                    <span class="stat-icon">◈</span>
+                    <p>Applications</p>
+                    <h2 id="totalApplications">0</h2>
+                    <span class="stat-note">Your application activity</span>
+                </div>
+
+                <div class="stat-card cyan">
+                    <span class="stat-icon">♡</span>
+                    <p>Saved internships</p>
+                    <h2 id="totalSaved">0</h2>
+                    <span class="stat-note">Opportunities bookmarked</span>
+                </div>
+
+                <div class="stat-card pink xp-card">
+                    <div class="coin-animation">
+                        <span class="coin coin-one">✦</span>
+                        <span class="coin coin-two">✦</span>
+                        <span class="coin coin-three">✦</span>
                     </div>
-                    <div class="preview-body">
-                        <p>Loading student portal status...</p>
+                    <p>Experience points</p>
+                    <h2 id="totalXP">0 XP</h2>
+                    <span class="stat-note">Earn coins as you progress</span>
+                </div>
+
+                <div class="stat-card orange">
+                    <span class="stat-icon">◎</span>
+                    <p>Profile completion</p>
+                    <h2 id="profilePercent">0%</h2>
+                    <span class="stat-note">Complete your profile</span>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HANDPICKED FOR YOU</p>
+                    <h2>Featured opportunities</h2>
+                </div>
+                <button class="text-btn" onclick="showPage('internships')">View all ↗</button>
+            </div>
+
+            <div class="internship-grid" id="featuredInternships"></div>
+        </section>
+
+        <!-- EXPLORE INTERNSHIPS -->
+        <section class="page" id="internships">
+            <div class="page-heading">
+                <p class="eyebrow">FIND YOUR NEXT MOVE</p>
+                <h1>Explore <span>opportunities.</span></h1>
+                <p class="muted">Discover internships that match your interests and skills.</p>
+            </div>
+
+            <div class="search-panel">
+                <input type="text" id="searchInput" placeholder="Search role, company or skill..." oninput="renderInternships()">
+
+                <select id="categoryFilter" onchange="renderInternships()">
+                    <option value="All">All categories</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Design">Design</option>
+                    <option value="Business">Business</option>
+                    <option value="Marketing">Marketing</option>
+                </select>
+            </div>
+
+            <div class="internship-grid" id="internshipList"></div>
+        </section>
+
+        <!-- UPCOMING OPPORTUNITIES -->
+        <section class="page" id="upcoming">
+            <div class="page-heading">
+                <p class="eyebrow">WHAT'S COMING NEXT?</p>
+                <h1>Upcoming <span>opportunities.</span></h1>
+                <p class="muted">Keep an eye on upcoming internship drives and application windows.</p>
+            </div>
+
+            <div class="upcoming-grid" id="upcomingList"></div>
+        </section>
+
+        <!-- SAVED INTERNSHIPS -->
+        <section class="page" id="saved">
+            <div class="page-heading">
+                <p class="eyebrow">YOUR SHORTLIST</p>
+                <h1>Saved <span>opportunities.</span></h1>
+                <p class="muted">Keep track of internships you want to explore.</p>
+            </div>
+
+            <div class="internship-grid" id="savedList"></div>
+        </section>
+
+        <!-- APPLICATION TRACKER -->
+        <section class="page" id="tracker">
+            <div class="page-heading">
+                <p class="eyebrow">STAY ORGANIZED</p>
+                <h1>Application <span>tracker.</span></h1>
+                <p class="muted">Monitor your internship applications in one place.</p>
+            </div>
+
+            <div class="panel">
+                <div class="section-heading">
+                    <h2>Your applications</h2>
+                    <span class="muted" id="trackerCount">0 applications</span>
+                </div>
+
+                <div id="applicationList"></div>
+            </div>
+        </section>
+
+        <!-- CAREER READINESS -->
+        <section class="page" id="readiness">
+            <div class="page-heading">
+                <p class="eyebrow">LEVEL UP YOUR CAREER</p>
+                <h1>Career <span>readiness.</span></h1>
+                <p class="muted">Your readiness score grows as you build your profile and use InternHub.</p>
+            </div>
+
+            <div class="readiness-layout">
+                <div class="panel readiness-main">
+                    <p class="eyebrow">YOUR READINESS SCORE</p>
+
+                    <div class="score-circle" id="scoreCircle">
+                        <div>
+                            <h2 id="readinessScore">0%</h2>
+                            <p>Ready to launch</p>
+                        </div>
                     </div>
-                </aside>
-            </div>
-        </section>
 
-        <section class="section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Core Capabilities</h2>
-                    <p class="section-subtitle">
-                        Built for college students preparing for software, data, design, and product internships.
-                    </p>
+                    <h2>Keep building your profile.</h2>
+                    <p class="muted">Add your education, skills and interests to improve your profile completion.</p>
                 </div>
 
-                <div class="grid-4">
-                    <article class="card">
-                        <span class="step-num">01</span>
-                        <h3>Weighted Match Scoring</h3>
-                        <p>Ranks listings using an explainable score across skills, role alignment, work mode, and eligibility.</p>
-                    </article>
-
-                    <article class="card">
-                        <span class="step-num">02</span>
-                        <h3>Skill Gap Analyzer</h3>
-                        <p>Separates covered skills from missing requirements so you know what to prepare before applying.</p>
-                    </article>
-
-                    <article class="card">
-                        <span class="step-num">03</span>
-                        <h3>Application Pipeline</h3>
-                        <p>Tracks shortlisted roles across Saved, Applied, Assessment, Interview, and Offer stages with notes.</p>
-                    </article>
-
-                    <article class="card">
-                        <span class="step-num">04</span>
-                        <h3>Resume Keyword Check</h3>
-                        <p>Checks your resume bullets against required internship skills before you visit the employer link.</p>
-                    </article>
+                <div class="panel">
+                    <p class="eyebrow">YOUR PROGRESS</p>
+                    <h2>Growth checklist</h2>
+                    <div id="readinessTasks"></div>
                 </div>
             </div>
         </section>
 
-        <section class="section section-alt">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Why InternHub</h2>
-                    <p class="section-subtitle">
-                        Replacing scattered listings and guesswork with clear eligibility and structured tracking.
-                    </p>
-                </div>
+        <!-- SOCIAL PROFILE -->
+        <section class="page" id="profile">
+            <div class="page-heading">
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                <h1>Your <span>profile.</span></h1>
+                <p class="muted">Build your professional identity on InternHub.</p>
+            </div>
 
-                <div class="grid-2">
-                    <article class="card">
-                        <h3>Challenges Students Face</h3>
-                        <ul>
-                            <li>Internship links are scattered across job boards, social media, and campus groups.</li>
-                            <li>Students often cannot tell which openings match their current year and skill set.</li>
-                            <li>Missing requirements are rarely visible before filling out long applications.</li>
-                            <li>Deadlines and interview stages are difficult to organize across spreadsheets.</li>
-                        </ul>
-                    </article>
-
-                    <article class="card">
-                        <h3>How InternHub Solves Them</h3>
-                        <ul>
-                            <li>A single feed classifying roles into Reachable, Target, and Dream fit tiers.</li>
-                            <li>Transparent weighted compatibility percentages backed by your profile.</li>
-                            <li>Side-by-side comparison across stipend, location, duration, and required skills.</li>
-                            <li>Tracked deadline monitoring and safety reminders on external application links.</li>
-                        </ul>
-                    </article>
+            <div class="social-cover">
+                <div class="cover-content">
+                    <span class="eyebrow">YOUR DIGITAL IDENTITY</span>
+                    <h2>Build your personal brand.</h2>
                 </div>
             </div>
-        </section>
 
-        <section id="matching" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Explainable Matching Formula</h2>
-                    <p class="section-subtitle">
-                        Every compatibility score is computed transparently from four profile factors.
-                    </p>
+            <div class="social-profile panel">
+                <div class="profile-top">
+                    <div class="avatar" id="profileAvatar">S</div>
+                    <button class="primary-btn" onclick="toggleProfileEdit()">Edit profile ✎</button>
                 </div>
 
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Factor</th>
-                                <th>Weight</th>
-                                <th>Assessment Method</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="table-label">Skill Match</td>
-                                <td><strong>50%</strong></td>
-                                <td>Required skills present in your profile divided by total required skills</td>
-                            </tr>
-                            <tr>
-                                <td class="table-label">Role Match</td>
-                                <td><strong>20%</strong></td>
-                                <td>Alignment between the listing track and your preferred career track</td>
-                            </tr>
-                            <tr>
-                                <td class="table-label">Location / Work Mode</td>
-                                <td><strong>15%</strong></td>
-                                <td>Compatibility with your preferred city and Remote / Hybrid / On-site preference</td>
-                            </tr>
-                            <tr>
-                                <td class="table-label">Qualification Match</td>
-                                <td><strong>15%</strong></td>
-                                <td>Degree and academic year eligibility check</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <h2 id="displayName">Your Name</h2>
+                <p class="muted" id="displayCollege">Add your college or university</p>
+                <p class="profile-bio" id="displayGoal">Your career journey starts here. Add your career goal!</p>
+
+                <div class="social-stats">
+                    <div>
+                        <strong id="socialXP">0</strong>
+                        <span>XP earned</span>
+                    </div>
+                    <div>
+                        <strong id="socialSaved">0</strong>
+                        <span>Saved</span>
+                    </div>
+                    <div>
+                        <strong id="socialApplied">0</strong>
+                        <span>Applications</span>
+                    </div>
                 </div>
 
-                <div class="helper-box">
-                    <strong>Formula:</strong> Match Score = (0.50 &times; Skill Match) + (0.20 &times; Role Match) +
-                    (0.15 &times; Location Match) + (0.15 &times; Qualification Match)
+                <h3 class="subheading">Skills & interests</h3>
+                <div class="profile-tags" id="profileTags">
+                    <span>Add your skills</span>
                 </div>
-            </div>
-        </section>
 
-        <section class="cta-section">
-            <div class="container">
-                <h2>Start Organizing Your Internship Search</h2>
-                <p>Create your student profile to view personalized match percentages and manage your applications.</p>
-                <div class="hero-buttons" style="justify-content:center;margin-bottom:0;">
-                    <a href="login.html" class="btn btn-primary">Sign Up / Login</a>
-                    <a href="explore.html" class="btn btn-secondary">Browse Listings</a>
+                <div class="profile-achievements">
+                    <h3>🏆 Achievements</h3>
+
+                    <div class="achievement-row">
+                        <div class="achievement">⚡</div>
+                        <div>
+                            <strong>Getting Started</strong>
+                            <p>Welcome to InternHub</p>
+                        </div>
+                    </div>
+
+                    <div class="achievement-row">
+                        <div class="achievement">🎯</div>
+                        <div>
+                            <strong>Opportunity Hunter</strong>
+                            <p>Save your first internship</p>
+                        </div>
+                    </div>
+
+                    <div class="achievement-row">
+                        <div class="achievement">🚀</div>
+                        <div>
+                            <strong>First Application</strong>
+                            <p>Submit your first application</p>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <form class="panel profile-form hidden" id="profileForm">
+                <div class="form-heading">
+                    <h2>Edit your information</h2>
+                    <p class="muted">Keep your professional profile updated.</p>
+                </div>
+
+                <div class="form-grid">
+                    <label>Full name
+                        <input type="text" id="fullName" placeholder="Your name">
+                    </label>
+
+                    <label>Email address
+                        <input type="email" id="email" placeholder="Your email">
+                    </label>
+
+                    <label>College / University
+                        <input type="text" id="college" placeholder="Your college">
+                    </label>
+
+                    <label>Degree / Course
+                        <input type="text" id="degree" placeholder="B.Tech">
+                    </label>
+
+                    <label>Branch / Specialization
+                        <input type="text" id="branch" placeholder="Computer Science">
+                    </label>
+
+                    <label>Current year
+                        <select id="year">
+                            <option value="">Select year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                            <option>Graduate</option>
+                        </select>
+                    </label>
+
+                    <label>Skills
+                        <input type="text" id="skills" placeholder="HTML, C++, Python">
+                    </label>
+
+                    <label>Interests
+                        <input type="text" id="interests" placeholder="AI, Web Development">
+                    </label>
+
+                    <label class="full-width">Career goal / Bio
+                        <textarea id="goal" placeholder="Tell us about your ambitions..."></textarea>
+                    </label>
+                </div>
+
+                <button type="submit" class="primary-btn">Update profile ↗</button>
+                <p id="saveMessage" class="success-message"></p>
+            </form>
         </section>
+
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <div><strong>INTERNHUB</strong> &bull; Internship Matching &amp; Career Readiness</div>
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="explore.html">Explore</a>
-                <a href="applications.html">Applications</a>
-                <a href="profile.html">Profile</a>
-                <a href="login.html">Login / Sign Up</a>
-            </div>
-        </div>
+    <footer>
+        <p>InternHub <span>© 2026</span></p>
+        <p>Discover. Develop. Deliver.</p>
     </footer>
 
+    <script src="../JS/script.js"></script>
 </body>
 </html>
