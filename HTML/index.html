@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>InternHub | Student Internship Matching &amp; Application Tracker</title>
+    <link rel="icon" type="image/png" href="../assets/logo-book.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JS/app.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <img src="../assets/logo-book.png" alt="InternHub logo" class="logo-img">
+                <span>Intern<span class="accent">Hub</span></span>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="applications.html">My Applications <span class="nav-count hidden" id="nav-app-count">0</span></a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="login.html" class="nav-btn">Login / Sign Up</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Dark</button>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-brand">
+                        <img src="../assets/logo-book.png" alt="InternHub logo" class="hero-logo-img">
+                        <span class="hero-brand-name">Intern<span class="accent">Hub</span></span>
+                    </div>
+                    <br>
+                    <span class="badge">Student Internship &amp; Readiness Platform</span>
+                    <h1>Find Internships That Actually Fit Your Profile.</h1>
+                    <p class="hero-desc">
+                        InternHub matches your degree, technical skills, preferred role, and work mode with curated
+                        internships, highlights missing requirements, and tracks every application in one workspace.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="explore.html" class="btn btn-primary">Explore Internships</a>
+                        <a href="login.html" class="btn btn-secondary">Create Student Account</a>
+                    </div>
+
+                    <blockquote class="promise-box">
+                        &ldquo;Understand which opportunities fit you, identify what skills are missing, and stay organized from shortlist to offer.&rdquo;
+                    </blockquote>
+                </div>
+
+                <aside class="preview-card" id="home-live-preview" aria-label="Student dashboard summary">
+                    <div class="preview-topbar">
+                        <span>STUDENT PORTAL</span>
+                        <span>Loading</span>
+                    </div>
+                    <div class="preview-body">
+                        <p>Loading student portal status...</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Core Capabilities</h2>
+                    <p class="section-subtitle">
+                        Built for college students preparing for software, data, design, and product internships.
+                    </p>
+                </div>
+
+                <div class="grid-4">
+                    <article class="card">
+                        <span class="step-num">01</span>
+                        <h3>Weighted Match Scoring</h3>
+                        <p>Ranks listings using an explainable score across skills, role alignment, work mode, and eligibility.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="step-num">02</span>
+                        <h3>Skill Gap Analyzer</h3>
+                        <p>Separates covered skills from missing requirements so you know what to prepare before applying.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="step-num">03</span>
+                        <h3>Application Pipeline</h3>
+                        <p>Tracks shortlisted roles across Saved, Applied, Assessment, Interview, and Offer stages with notes.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="step-num">04</span>
+                        <h3>Resume Keyword Check</h3>
+                        <p>Checks your resume bullets against required internship skills before you visit the employer link.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Why InternHub</h2>
+                    <p class="section-subtitle">
+                        Replacing scattered listings and guesswork with clear eligibility and structured tracking.
+                    </p>
+                </div>
+
+                <div class="grid-2">
+                    <article class="card">
+                        <h3>Challenges Students Face</h3>
+                        <ul>
+                            <li>Internship links are scattered across job boards, social media, and campus groups.</li>
+                            <li>Students often cannot tell which openings match their current year and skill set.</li>
+                            <li>Missing requirements are rarely visible before filling out long applications.</li>
+                            <li>Deadlines and interview stages are difficult to organize across spreadsheets.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>How InternHub Solves Them</h3>
+                        <ul>
+                            <li>A single feed classifying roles into Reachable, Target, and Dream fit tiers.</li>
+                            <li>Transparent weighted compatibility percentages backed by your profile.</li>
+                            <li>Side-by-side comparison across stipend, location, duration, and required skills.</li>
+                            <li>Tracked deadline monitoring and safety reminders on external application links.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="matching" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Explainable Matching Formula</h2>
+                    <p class="section-subtitle">
+                        Every compatibility score is computed transparently from four profile factors.
+                    </p>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Factor</th>
+                                <th>Weight</th>
+                                <th>Assessment Method</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="table-label">Skill Match</td>
+                                <td><strong>50%</strong></td>
+                                <td>Required skills present in your profile divided by total required skills</td>
+                            </tr>
+                            <tr>
+                                <td class="table-label">Role Match</td>
+                                <td><strong>20%</strong></td>
+                                <td>Alignment between the listing track and your preferred career track</td>
+                            </tr>
+                            <tr>
+                                <td class="table-label">Location / Work Mode</td>
+                                <td><strong>15%</strong></td>
+                                <td>Compatibility with your preferred city and Remote / Hybrid / On-site preference</td>
+                            </tr>
+                            <tr>
+                                <td class="table-label">Qualification Match</td>
+                                <td><strong>15%</strong></td>
+                                <td>Degree and academic year eligibility check</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="helper-box">
+                    <strong>Formula:</strong> Match Score = (0.50 &times; Skill Match) + (0.20 &times; Role Match) +
+                    (0.15 &times; Location Match) + (0.15 &times; Qualification Match)
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Start Organizing Your Internship Search</h2>
+                <p>Create your student profile to view personalized match percentages and manage your applications.</p>
+                <div class="hero-buttons" style="justify-content:center;margin-bottom:0;">
+                    <a href="login.html" class="btn btn-primary">Sign Up / Login</a>
+                    <a href="explore.html" class="btn btn-secondary">Browse Listings</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div><strong>INTERNHUB</strong> &bull; Internship Matching &amp; Career Readiness</div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="applications.html">Applications</a>
+                <a href="profile.html">Profile</a>
+                <a href="login.html">Login / Sign Up</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
