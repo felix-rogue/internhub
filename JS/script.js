@@ -1,9 +1,3 @@
-// =====================================
-// INTERNHUB - MAIN JAVASCRIPT
-// =====================================
-
-// SAMPLE INTERNSHIP DATA
-
 let internships = [
     {
         id: 1,
@@ -61,9 +55,6 @@ let internships = [
     }
 ];
 
-
-// UPCOMING OPPORTUNITIES - DEMO DATA
-
 let upcoming = [
     {
         id: 101,
@@ -98,9 +89,6 @@ let upcoming = [
         stipend: "₹9,000/month"
     }
 ];
-
-
-// LOAD AND ISOLATE SAVED USER DATA
 
 const ACCOUNTS_KEY = "internhub_accounts_v2";
 const SESSION_KEY = "internhub_session_email_v2";
@@ -168,7 +156,6 @@ function loadUserSession(email) {
     return true;
 }
 
-
 // SAVE DATA
 
 function saveData() {
@@ -185,7 +172,6 @@ function saveData() {
     accounts[currentEmail].xp = xp;
     saveAccounts(accounts);
 }
-
 
 // =====================================
 // LOGIN AND SIGNUP
@@ -226,7 +212,6 @@ function authMode(mode) {
 
     document.getElementById("authMessage").textContent = "";
 }
-
 
 // HANDLE LOGIN FORM
 
@@ -298,7 +283,6 @@ document.getElementById("authForm").addEventListener("submit", function(event) {
     showPage("dashboard");
 });
 
-
 // LOGOUT
 
 function logout() {
@@ -308,7 +292,6 @@ function logout() {
     authMode("login");
     showPage("login");
 }
-
 
 // =====================================
 // NAVIGATION
@@ -379,11 +362,9 @@ function showPage(name) {
     window.scrollTo(0, 0);
 }
 
-
 function toggleMenu() {
     document.getElementById("navigation").classList.toggle("show");
 }
-
 
 // =====================================
 // INTERNSHIP CARDS
@@ -424,7 +405,6 @@ function internshipCard(item) {
     `;
 }
 
-
 // SEARCH AND FILTER
 
 function renderInternships() {
@@ -449,7 +429,6 @@ function renderInternships() {
             ? filtered.map(internshipCard).join("")
             : `<div class="empty-state">No matching internships found.</div>`;
 }
-
 
 // SAVE AND UNSAVE INTERNSHIPS
 
@@ -476,7 +455,6 @@ function toggleSave(id) {
     }
 }
 
-
 // SAVED PAGE
 
 function renderSaved() {
@@ -489,7 +467,6 @@ function renderSaved() {
             ? list.map(internshipCard).join("")
             : `<div class="empty-state">You haven't saved any internships yet.</div>`;
 }
-
 
 // =====================================
 // APPLY FOR INTERNSHIP
@@ -525,7 +502,6 @@ function applyInternship(id) {
 
     alert("Application added to your tracker!");
 }
-
 
 // =====================================
 // UPCOMING OPPORTUNITIES
@@ -564,7 +540,6 @@ function renderUpcoming() {
     document.getElementById("upcomingList").innerHTML = html;
 }
 
-
 function saveUpcoming(id) {
     if (upcomingSaved.includes(id)) {
         upcomingSaved = upcomingSaved.filter(function(x) {
@@ -580,7 +555,6 @@ function saveUpcoming(id) {
     updateDashboard();
     renderUpcoming();
 }
-
 
 // =====================================
 // APPLICATION TRACKER
@@ -628,7 +602,6 @@ function renderTracker() {
         applications.length + " applications";
 }
 
-
 function changeStatus(index, status) {
     if (!applications[index]) return;
 
@@ -637,7 +610,6 @@ function changeStatus(index, status) {
     saveData();
     renderTracker();
 }
-
 
 // =====================================
 // PROFILE COMPLETION
@@ -663,7 +635,6 @@ function profileCompletion() {
     return Math.round((filled / fields.length) * 100);
 }
 
-
 // =====================================
 // CAREER READINESS
 // =====================================
@@ -681,7 +652,6 @@ function readinessScore() {
         Math.round(completion * 0.75 + activity)
     );
 }
-
 
 function renderReadiness() {
     let score = readinessScore();
@@ -725,7 +695,6 @@ function renderReadiness() {
         }).join("");
 }
 
-
 // =====================================
 // DASHBOARD
 // =====================================
@@ -749,7 +718,6 @@ function updateDashboard() {
     document.getElementById("featuredInternships").innerHTML =
         internships.slice(0, 3).map(internshipCard).join("");
 }
-
 
 // =====================================
 // SOCIAL PROFILE
@@ -802,13 +770,11 @@ function updateSocialProfile() {
             : "<span>Add your skills and interests</span>";
 }
 
-
 // SHOW / HIDE PROFILE EDIT FORM
 
 function toggleProfileEdit() {
     document.getElementById("profileForm").classList.toggle("hidden");
 }
-
 
 // LOAD PROFILE DATA INTO FORM
 
@@ -830,7 +796,6 @@ function loadProfile() {
             profile[field] || "";
     });
 }
-
 
 // SAVE PROFILE
 
@@ -864,7 +829,6 @@ document.getElementById("profileForm").addEventListener("submit", function(event
 
     document.getElementById("profileForm").classList.add("hidden");
 });
-
 
 // =====================================
 // INITIAL PAGE LOAD
