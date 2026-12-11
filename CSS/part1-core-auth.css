@@ -1,0 +1,330 @@
+/* =========================================
+   INTERNHUB - PART 1: BASIC STYLES, NAVBAR & LOGIN
+   Member 1: Pratyush Mondal
+   ========================================= */
+
+/* Reset default spacing for all HTML elements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling and basic body styling */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    background-color: #08080d;
+    color: #f4f2ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Inherit font inside buttons and form inputs */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Keep background clean without extra floating glow divs */
+.background-glow {
+    display: none;
+}
+
+/* Sticky top navigation bar */
+.topbar {
+    min-height: 75px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: #0d0d16;
+    border-bottom: 1px solid #26263a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Brand logo on left of navbar */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.brand span {
+    color: #a855f7;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: #7c3aed;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Navigation links row */
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link {
+    color: #a1a0b8;
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #ffffff;
+    background-color: #1f1b33;
+}
+
+/* User status and logout button */
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #4ade80;
+    border-radius: 50%;
+}
+
+.logout-btn {
+    background-color: transparent;
+    color: #f472b6;
+    border: 1px solid #f472b6;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.logout-btn:hover {
+    background-color: #f472b6;
+    color: #08080d;
+}
+
+/* Mobile menu button (hidden on desktop) */
+.menu-toggle {
+    display: none;
+    background-color: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Main page container and page switching */
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 80vh;
+    padding: 48px 0 70px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Common headings and helper text */
+.eyebrow {
+    color: #22d3ee;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 42px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+}
+
+h1 span {
+    color: #22d3ee;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+.muted {
+    color: #9291a8;
+    font-size: 14px;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading .muted {
+    margin-top: 10px;
+}
+
+/* Buttons */
+.primary-btn {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    color: #ffffff;
+    background-color: #7c3aed;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background-color: #6d28d9;
+    transform: translateY(-2px);
+}
+
+.text-btn {
+    background-color: transparent;
+    border: none;
+    color: #22d3ee;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Login and Sign Up section */
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 50px;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.auth-info p {
+    max-width: 450px;
+    color: #9291a8;
+    line-height: 1.7;
+    margin-top: 16px;
+}
+
+.auth-info .eyebrow {
+    color: #22d3ee;
+    margin-top: 0;
+}
+
+.auth-benefits {
+    margin-top: 24px;
+    color: #22d3ee;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.auth-benefits p {
+    color: #22d3ee;
+    margin-top: 4px;
+}
+
+.auth-card {
+    background-color: #141422;
+    border: 1px solid #3b2d5e;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    background-color: transparent;
+    color: #9291a8;
+    border: 1px solid #2b2b40;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.auth-tab.active {
+    color: #ffffff;
+    background-color: #2b1f4a;
+    border-color: #a855f7;
+}
+
+.auth-card h2 {
+    margin-bottom: 6px;
+}
+
+.auth-card form {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #9291a8;
+    font-size: 13px;
+}
+
+.auth-submit {
+    width: 100%;
+}
+
+#authMessage {
+    color: #f472b6;
+    font-size: 13px;
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none !important;
+}

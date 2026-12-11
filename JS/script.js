@@ -100,7 +100,10 @@ let upcoming = [
 ];
 
 
-// LOAD SAVED DATA
+// LOAD AND ISOLATE SAVED USER DATA
+
+const ACCOUNTS_KEY = "internhub_accounts_v2";
+const SESSION_KEY = "internhub_session_email_v2";
 
 function getStoredData(key, fallback) {
     try {
@@ -111,21 +114,76 @@ function getStoredData(key, fallback) {
     }
 }
 
-let saved = getStoredData("saved", []);
-let upcomingSaved = getStoredData("upcomingSaved", []);
-let applications = getStoredData("applications", []);
-let profile = getStoredData("profile", {});
-let xp = Number(localStorage.getItem("xp")) || 0;
+function getAccounts() {
+    let data = getStoredData(ACCOUNTS_KEY, {});
+    return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+}
+
+function saveAccounts(accounts) {
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+}
+
+function escHtml(text) {
+    return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+let saved = [];
+let upcomingSaved = [];
+let applications = [];
+let profile = {};
+let xp = 0;
+
+function resetState() {
+    saved = [];
+    upcomingSaved = [];
+    applications = [];
+    profile = {};
+    xp = 0;
+}
+
+function clearLegacyKeys() {
+    ["saved", "upcomingSaved", "applications", "profile", "xp", "account", "loggedIn"].forEach(function(k) {
+        localStorage.removeItem(k);
+    });
+}
+
+function loadUserSession(email) {
+    let accounts = getAccounts();
+    let user = email ? accounts[email] : null;
+
+    if (!user) {
+        resetState();
+        return false;
+    }
+
+    saved = Array.isArray(user.saved) ? user.saved.slice() : [];
+    upcomingSaved = Array.isArray(user.upcomingSaved) ? user.upcomingSaved.slice() : [];
+    applications = Array.isArray(user.applications) ? user.applications.slice() : [];
+    profile = user.profile && typeof user.profile === "object" ? Object.assign({}, user.profile) : {};
+    xp = Number(user.xp) || 0;
+    return true;
+}
 
 
 // SAVE DATA
 
 function saveData() {
-    localStorage.setItem("saved", JSON.stringify(saved));
-    localStorage.setItem("upcomingSaved", JSON.stringify(upcomingSaved));
-    localStorage.setItem("applications", JSON.stringify(applications));
-    localStorage.setItem("profile", JSON.stringify(profile));
-    localStorage.setItem("xp", xp);
+    let currentEmail = localStorage.getItem(SESSION_KEY);
+    if (!currentEmail) return;
+
+    let accounts = getAccounts();
+    if (!accounts[currentEmail]) return;
+
+    accounts[currentEmail].saved = saved;
+    accounts[currentEmail].upcomingSaved = upcomingSaved;
+    accounts[currentEmail].applications = applications;
+    accounts[currentEmail].profile = profile;
+    accounts[currentEmail].xp = xp;
+    saveAccounts(accounts);
 }
 
 
@@ -175,9 +233,11 @@ function authMode(mode) {
 document.getElementById("authForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    let email = document.getElementById("authEmail").value.trim();
+    let email = document.getElementById("authEmail").value.trim().toLowerCase();
     let password = document.getElementById("authPassword").value;
-    let account = getStoredData("account", null);
+    let accounts = getAccounts();
+
+    clearLegacyKeys();
 
     if (authModeType === "signup") {
         let name = document.getElementById("authName").value.trim();
@@ -188,41 +248,50 @@ document.getElementById("authForm").addEventListener("submit", function(event) {
             return;
         }
 
-        if (account && account.email === email) {
+        if (accounts[email]) {
             document.getElementById("authMessage").textContent =
                 "An account with this email already exists.";
             return;
         }
 
-        account = {
+        resetState();
+        accounts[email] = {
             name: name,
             email: email,
-            password: password
+            password: password,
+            saved: [],
+            upcomingSaved: [],
+            applications: [],
+            profile: {
+                fullName: name,
+                email: email
+            },
+            xp: 0
         };
 
-        localStorage.setItem("account", JSON.stringify(account));
-
-        profile.fullName = name;
-        profile.email = email;
-
-        saveData();
+        saveAccounts(accounts);
+        localStorage.setItem(SESSION_KEY, email);
+        loadUserSession(email);
 
     } else {
-        if (!account || account.email !== email || account.password !== password) {
+        let account = accounts[email];
+        if (!account || account.password !== password) {
             document.getElementById("authMessage").textContent =
                 "Incorrect email or password.";
             return;
         }
+
+        localStorage.setItem(SESSION_KEY, email);
+        loadUserSession(email);
+        if (!profile.fullName) {
+            profile.fullName = account.name;
+            saveData();
+        }
     }
 
-    localStorage.setItem("loggedIn", "true");
-
-    if (!profile.fullName && account) {
-        profile.fullName = account.name;
-    }
-
-    saveData();
-
+    document.getElementById("authMessage").textContent = "";
+    document.getElementById("saveMessage").textContent = "";
+    document.getElementById("profileForm").classList.add("hidden");
     document.getElementById("authForm").reset();
 
     updateDashboard();
@@ -233,7 +302,10 @@ document.getElementById("authForm").addEventListener("submit", function(event) {
 // LOGOUT
 
 function logout() {
-    localStorage.setItem("loggedIn", "false");
+    localStorage.removeItem(SESSION_KEY);
+    resetState();
+    document.getElementById("saveMessage").textContent = "";
+    authMode("login");
     showPage("login");
 }
 
@@ -243,7 +315,8 @@ function logout() {
 // =====================================
 
 function showPage(name) {
-    let loggedIn = localStorage.getItem("loggedIn") === "true";
+    let activeEmail = localStorage.getItem(SESSION_KEY);
+    let loggedIn = Boolean(activeEmail && getAccounts()[activeEmail]);
 
     if (!loggedIn && name !== "login") {
         name = "login";
@@ -385,6 +458,7 @@ function toggleSave(id) {
         saved = saved.filter(function(item) {
             return item !== id;
         });
+        xp = Math.max(0, xp - 5);
     } else {
         saved.push(id);
         xp += 5;
@@ -496,6 +570,7 @@ function saveUpcoming(id) {
         upcomingSaved = upcomingSaved.filter(function(x) {
             return x !== id;
         });
+        xp = Math.max(0, xp - 5);
     } else {
         upcomingSaved.push(id);
         xp += 5;
@@ -614,7 +689,7 @@ function renderReadiness() {
     document.getElementById("readinessScore").textContent = score + "%";
 
     document.getElementById("scoreCircle").style.background =
-        `conic-gradient(var(--cyan) ${score}%, #252536 ${score}%)`;
+        `conic-gradient(#22d3ee ${score}%, #252536 ${score}%)`;
 
     let tasks = [
         [
@@ -722,7 +797,7 @@ function updateSocialProfile() {
     document.getElementById("profileTags").innerHTML =
         tags.length
             ? tags.map(function(tag) {
-                return `<span>${tag}</span>`;
+                return `<span>${escHtml(tag)}</span>`;
             }).join("")
             : "<span>Add your skills and interests</span>";
 }
@@ -795,8 +870,12 @@ document.getElementById("profileForm").addEventListener("submit", function(event
 // INITIAL PAGE LOAD
 // =====================================
 
-if (localStorage.getItem("loggedIn") === "true") {
+clearLegacyKeys();
+let initialEmail = localStorage.getItem(SESSION_KEY);
+if (initialEmail && loadUserSession(initialEmail)) {
     showPage("dashboard");
 } else {
+    localStorage.removeItem(SESSION_KEY);
+    resetState();
     showPage("login");
 }

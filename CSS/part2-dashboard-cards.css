@@ -1,0 +1,418 @@
+/* =========================================
+   INTERNHUB - PART 2: HERO, CARDS & TRACKER
+   Member 2: Srinjeet Mallick
+   ========================================= */
+
+/* Dashboard hero section */
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+    padding: 25px 0 55px;
+}
+
+.hero-description {
+    max-width: 500px;
+    color: #9291a8;
+    line-height: 1.7;
+    margin: 18px 0 24px;
+}
+
+/* Right-side animated logo box */
+.hero-visual {
+    height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-symbol {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 700;
+    border-radius: 28px;
+    background-color: #7c3aed;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
+    animation: floatUp 3s ease-in-out infinite;
+}
+
+@keyframes floatUp {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid #3a2b5c;
+    border-radius: 50%;
+    animation: spinCircle 16s linear infinite;
+}
+
+.orbit-one {
+    width: 210px;
+    height: 210px;
+}
+
+.orbit-two {
+    width: 270px;
+    height: 270px;
+    border-color: #164e63;
+}
+
+@keyframes spinCircle {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Small badges around the hero visual */
+.floating-tag {
+    position: absolute;
+    background-color: #171725;
+    border: 1px solid #2b2b40;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.tag-one {
+    top: 20px;
+    left: 10px;
+    color: #22d3ee;
+}
+
+.tag-two {
+    right: 0;
+    top: 95px;
+    color: #f472b6;
+}
+
+.tag-three {
+    bottom: 20px;
+    left: 20px;
+    color: #fb923c;
+}
+
+/* Section headings and dashboard statistics grid */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px 0 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Common dark card design */
+.stat-card,
+.panel,
+.internship-card {
+    background-color: #131320;
+    border: 1px solid #26263a;
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.stat-card:hover,
+.internship-card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.stat-icon {
+    font-size: 22px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: #9291a8;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin: 6px 0;
+}
+
+.stat-note {
+    color: #77768d;
+    font-size: 12px;
+}
+
+.purple .stat-icon { color: #a855f7; }
+.cyan .stat-icon { color: #22d3ee; }
+.pink .stat-icon { color: #f472b6; }
+.orange .stat-icon { color: #fb923c; }
+
+/* XP coins inside the dashboard XP card */
+.coin-animation {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.coin {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff;
+    background-color: #f59e0b;
+    animation: bounceCoin 1.8s ease-in-out infinite;
+}
+
+@keyframes bounceCoin {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.xp-card h2 {
+    color: #facc15;
+}
+
+/* Internship cards grid (Explore, Featured, Upcoming, Saved) */
+.internship-grid,
+.upcoming-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.internship-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.company-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    background-color: #241b42;
+    color: #22d3ee;
+}
+
+.category-tag {
+    font-size: 11px;
+    color: #22d3ee;
+    background-color: #0e2a36;
+    border: 1px solid #164e63;
+    border-radius: 20px;
+    padding: 5px 10px;
+}
+
+.internship-card h3 {
+    font-size: 17px;
+}
+
+.company-name {
+    font-size: 13px;
+    color: #9291a8;
+}
+
+.card-details {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: #9291a8;
+    font-size: 12px;
+}
+
+/* Card action buttons */
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.card-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #2b2b40;
+    background-color: #1c1c2e;
+    color: #ffffff;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card-actions button:hover {
+    background-color: #2b1f4a;
+    border-color: #a855f7;
+}
+
+.card-actions .apply-btn {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+}
+
+.card-actions .apply-btn:hover {
+    background-color: #6d28d9;
+}
+
+.upcoming-date {
+    color: #22d3ee;
+    font-size: 12px;
+}
+
+.upcoming-card .primary-btn {
+    width: 100%;
+}
+
+/* Search bar and input fields */
+.search-panel {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #26263a;
+    background-color: #11111b;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+input,
+select,
+textarea {
+    background-color: #0b0b13;
+    color: #ffffff;
+    border: 1px solid #26263a;
+    border-radius: 8px;
+    padding: 11px 12px;
+    outline: none;
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #22d3ee;
+}
+
+.search-panel input {
+    flex: 1;
+}
+
+.search-panel select {
+    max-width: 190px;
+}
+
+/* Profile edit form */
+.profile-form {
+    max-width: 850px;
+    margin-top: 22px;
+}
+
+.form-heading {
+    margin-bottom: 22px;
+}
+
+.form-heading p {
+    margin-top: 6px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.form-grid label {
+    color: #9291a8;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.success-message {
+    color: #4ade80;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* Upcoming cards border highlight */
+.upcoming-card {
+    border-color: #164e63;
+}
+
+.upcoming-card:hover {
+    border-color: #22d3ee;
+}
+
+/* Application tracker list */
+.tracker-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid #26263a;
+}
+
+.tracker-item:last-child {
+    border-bottom: none;
+}
+
+.tracker-item h3 {
+    font-size: 15px;
+}
+
+.tracker-item p {
+    color: #9291a8;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.status-select {
+    width: 150px;
+    font-size: 12px;
+}

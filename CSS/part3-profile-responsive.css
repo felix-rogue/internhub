@@ -1,0 +1,313 @@
+/* =========================================
+   INTERNHUB - PART 3: READINESS, PROFILE & RESPONSIVE
+   Member 3: Aryant Kumar
+   ========================================= */
+
+/* Career readiness section */
+.readiness-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.readiness-main {
+    text-align: center;
+}
+
+.readiness-main h2 {
+    margin: 18px 0 10px;
+}
+
+/* Circular progress score ring */
+.score-circle {
+    width: 190px;
+    height: 190px;
+    margin: 24px auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #252536;
+}
+
+.score-circle div {
+    width: 154px;
+    height: 154px;
+    border-radius: 50%;
+    background-color: #11111b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-circle h2 {
+    font-size: 34px;
+    color: #22d3ee;
+    margin: 0;
+}
+
+.score-circle p {
+    color: #9291a8;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* Readiness checklist rows */
+.task-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #26263a;
+    font-size: 14px;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item span {
+    color: #4ade80;
+    margin-right: 8px;
+}
+
+/* Social profile cover and profile card */
+.social-cover {
+    min-height: 200px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #2a1852, #0d2b3e);
+    border: 1px solid #26263a;
+    display: flex;
+    align-items: center;
+    padding: 32px;
+}
+
+.cover-content h2 {
+    font-size: 28px;
+}
+
+.social-profile {
+    margin-top: -22px;
+    position: relative;
+    padding: 28px;
+}
+
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 34px;
+    font-weight: 700;
+    background-color: #7c3aed;
+    color: #ffffff;
+    border: 4px solid #11111b;
+}
+
+.profile-bio {
+    margin: 12px 0;
+    color: #c1bfd2;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Profile statistics strip */
+.social-stats {
+    display: flex;
+    gap: 40px;
+    margin: 22px 0;
+    padding: 18px 0;
+    border-top: 1px solid #26263a;
+    border-bottom: 1px solid #26263a;
+}
+
+.social-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.social-stats strong {
+    font-size: 22px;
+    color: #22d3ee;
+}
+
+.social-stats span {
+    color: #9291a8;
+    font-size: 12px;
+}
+
+.subheading {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* Skill tags list */
+.profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 28px;
+}
+
+.profile-tags span {
+    padding: 7px 14px;
+    border-radius: 20px;
+    background-color: #241b42;
+    border: 1px solid #5b3da6;
+    color: #d8b4fe;
+    font-size: 12px;
+}
+
+/* Achievements list */
+.profile-achievements {
+    border-top: 1px solid #26263a;
+    padding-top: 22px;
+}
+
+.profile-achievements h3 {
+    margin-bottom: 14px;
+}
+
+.achievement-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #26263a;
+}
+
+.achievement-row:last-child {
+    border-bottom: none;
+}
+
+.achievement {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #181827;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.achievement-row strong {
+    font-size: 14px;
+}
+
+.achievement-row p {
+    font-size: 12px;
+    color: #9291a8;
+    margin-top: 4px;
+}
+
+/* Empty message boxes and footer */
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 32px;
+    border: 1px dashed #2b2b40;
+    border-radius: 12px;
+    text-align: center;
+    color: #9291a8;
+}
+
+footer {
+    padding: 24px 6%;
+    border-top: 1px solid #26263a;
+    display: flex;
+    justify-content: space-between;
+    color: #9291a8;
+    font-size: 12px;
+}
+
+footer span {
+    color: #66657b;
+}
+
+/* Tablet responsive rules */
+@media (max-width: 960px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .internship-grid,
+    .upcoming-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-link {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
+/* Mobile responsive rules */
+@media (max-width: 750px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 14px;
+        background-color: #11111b;
+        border-bottom: 1px solid #26263a;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .topbar nav.show {
+        display: flex;
+    }
+
+    .topbar-user {
+        display: none;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .hero,
+    .auth-layout,
+    .readiness-layout,
+    .form-grid,
+    .internship-grid,
+    .upcoming-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-panel {
+        flex-direction: column;
+    }
+
+    .search-panel select {
+        max-width: 100%;
+    }
+
+    .social-stats {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
