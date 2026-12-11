@@ -847,3 +847,4 @@ if (initialEmail && loadUserSession(initialEmail)) {
     resetState();
     showPage("login");
 }
+
