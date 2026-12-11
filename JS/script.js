@@ -773,7 +773,11 @@ function updateSocialProfile() {
 // SHOW / HIDE PROFILE EDIT FORM
 
 function toggleProfileEdit() {
-    document.getElementById("profileForm").classList.toggle("hidden");
+    let form = document.getElementById("profileForm");
+    form.classList.toggle("hidden");
+    if (!form.classList.contains("hidden")) {
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
 
 // LOAD PROFILE DATA INTO FORM
