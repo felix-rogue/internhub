@@ -70,16 +70,15 @@ a {
     color: #a855f7;
 }
 
-.brand-icon {
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    background-color: #7c3aed;
-    color: #ffffff;
-    font-weight: 700;
+.logo-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.auth-brand {
+    margin-bottom: 14px;
 }
 
 /* Navigation links row */
