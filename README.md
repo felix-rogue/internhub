@@ -11,9 +11,9 @@ internhub/
 ├── HTML/
 │   └── index.html    # Main application layout (Login, Dashboard, Explore, Upcoming, Saved, Tracker, Readiness, Profile)
 ├── CSS/
-│   ├── part1-core-auth.css            # Pratyush Mondal — Core tokens, background glow, navbar, layout, buttons & auth
-│   ├── part2-dashboard-cards.css      # Srinjeet Mallick — Hero, stats, XP coins, cards, search, upcoming & tracker
-│   └── part3-profile-responsive.css   # Aryant Kumar — Career readiness, social profile, footer & responsive queries
+│   ├── part1-core-auth.css
+│   ├── part2-dashboard-cards.css
+│   └── part3-profile-responsive.css
 ├── JS/
 │   └── script.js     # App logic, localStorage state, XP system, and interactive views
 └── README.md         # Project documentation
